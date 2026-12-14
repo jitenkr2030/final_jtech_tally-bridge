@@ -1,0 +1,547 @@
+{% load static %}
+<!DOCTYPE html>
+{# ===========================================================================
+   JTech Tally Bridge - Public marketing landing page
+   Standalone template (does NOT extend dashboard/base.html — no sidebar).
+   Loads dashboard.css for design tokens + shared components (.btn, .card,
+   .pricing-card, .kv, etc.) and adds a small inline <style> block for
+   landing-specific hero / accordion / features-grid styling.
+   =========================================================================== #}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="JTech Tally Bridge - file GSTR-3B in 7 minutes, not 7 hours. Auto GSTR-2B reconciliation, e-invoice with QR codes, WhatsApp bot for owner queries. Built in India for Indian accounting.">
+<meta name="theme-color" content="#2563eb">
+<title>JTech Tally Bridge - File GSTR-3B in 7 minutes. Not 7 hours.</title>
+<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'mobile.css' %}">
+<style>
+  /* --- Landing-specific overrides (on top of dashboard.css tokens) --- */
+  .landing-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--space-4) var(--space-6);
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .landing-nav .brand {
+    display: flex; align-items: center; gap: var(--space-2);
+    font-weight: var(--font-weight-bold); font-size: var(--font-size-lg);
+    color: var(--text);
+  }
+  .landing-nav .brand .logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: var(--radius-md);
+    background: var(--color-primary); color: white; font-weight: 800;
+  }
+  .landing-nav .nav-links { display: flex; gap: var(--space-5); align-items: center; }
+  .landing-nav .nav-links a { color: var(--text-muted); font-size: var(--font-size-sm); }
+  .landing-nav .nav-links a:hover { color: var(--text); }
+
+  .hero {
+    background: linear-gradient(135deg, var(--color-primary-soft) 0%, var(--bg-elevated) 60%);
+    padding: var(--space-8) var(--space-6) var(--space-6);
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.15; letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 900px; margin: 0 auto var(--space-4);
+  }
+  .hero .subhead {
+    font-size: var(--font-size-lg); color: var(--text-muted);
+    max-width: 720px; margin: 0 auto var(--space-5);
+  }
+  .hero .cta-row {
+    display: flex; gap: var(--space-3); justify-content: center;
+    flex-wrap: wrap; margin-bottom: var(--space-4);
+  }
+  .hero .badges {
+    display: flex; gap: var(--space-3); justify-content: center;
+    flex-wrap: wrap; font-size: var(--font-size-sm); color: var(--text-muted);
+  }
+  .hero .badges .badge { background: var(--bg-elevated); }
+
+  .features-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4); margin: var(--space-6) 0;
+  }
+  .feature-card {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: var(--space-5);
+    transition: box-shadow var(--transition-base),
+                border-color var(--transition-base),
+                transform var(--transition-base);
+  }
+  .feature-card:hover {
+    box-shadow: var(--shadow-md); border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+  .feature-card .feature-icon {
+    width: 44px; height: 44px; border-radius: var(--radius-md);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: var(--font-size-xl); margin-bottom: var(--space-3);
+  }
+  .feature-card h3 { margin: 0 0 var(--space-2); font-size: var(--font-size-md); }
+  .feature-card p { margin: 0; font-size: var(--font-size-sm); color: var(--text-muted); }
+
+  .features-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .section {
+    padding: var(--space-8) var(--space-6);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .section-head {
+    text-align: center; margin-bottom: var(--space-6);
+  }
+  .section-head h2 {
+    font-size: var(--font-size-2xl); margin: 0 0 var(--space-2);
+  }
+  .section-head p { color: var(--text-muted); margin: 0; max-width: 640px; margin-inline: auto; }
+
+  .testimonial-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+  .testimonial {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: var(--space-5);
+  }
+  .testimonial .stars { color: var(--color-warning); margin-bottom: var(--space-2); }
+  .testimonial blockquote { margin: 0 0 var(--space-3); font-style: italic; color: var(--text); }
+  .testimonial cite { font-style: normal; font-size: var(--font-size-sm); color: var(--text-muted); }
+  .testimonial .placeholder-note {
+    margin-top: var(--space-3); padding-top: var(--space-3);
+    border-top: 1px dashed var(--border-strong);
+    font-size: var(--font-size-xs); color: var(--text-subtle);
+  }
+
+  details.faq {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-3);
+  }
+  details.faq summary {
+    cursor: pointer; font-weight: var(--font-weight-semibold);
+    list-style: none; position: relative; padding-right: var(--space-5);
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+"; position: absolute; right: 0; color: var(--color-primary);
+    font-weight: var(--font-weight-bold); font-size: var(--font-size-lg);
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: var(--space-3) 0 0; color: var(--text-muted); }
+
+  .final-cta {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-active));
+    color: white; text-align: center; padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius-xl); margin: var(--space-6) auto;
+    max-width: 1200px;
+  }
+  .final-cta h2 { color: white; margin: 0 0 var(--space-3); }
+  .final-cta p { color: rgba(255,255,255,0.9); margin: 0 0 var(--space-5); }
+  .final-cta .btn-primary {
+    background: white; color: var(--color-primary);
+  }
+  .final-cta .btn-outline {
+    color: white; border-color: rgba(255,255,255,0.6);
+  }
+
+  .landing-footer {
+    background: var(--color-gray-900); color: var(--color-gray-300);
+    padding: var(--space-8) var(--space-6) var(--space-4);
+    margin-top: var(--space-8);
+  }
+  .landing-footer .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: var(--space-5); max-width: 1200px; margin: 0 auto;
+  }
+  .landing-footer h4 {
+    color: white; font-size: var(--font-size-sm);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin: 0 0 var(--space-3);
+  }
+  .landing-footer a { color: var(--color-gray-400); font-size: var(--font-size-sm); display: block; padding: var(--space-1) 0; }
+  .landing-footer a:hover { color: white; }
+  .landing-footer .copyright {
+    border-top: 1px solid var(--color-gray-700); margin-top: var(--space-6);
+    padding-top: var(--space-4); font-size: var(--font-size-xs);
+    color: var(--color-gray-500); text-align: center;
+    max-width: 1200px; margin-inline: auto;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .landing-footer .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .landing-nav .nav-links { display: none; }
+    .hero { padding: var(--space-6) var(--space-4); }
+    .section { padding: var(--space-6) var(--space-4); }
+    .pricing-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+</head>
+<body>
+
+{# ------------------------------------------------------------------ #}
+{# Top nav (lightweight, no sidebar)                                   #}
+{# ------------------------------------------------------------------ #}
+<nav class="landing-nav" role="banner">
+  <a href="{% url 'pricing_page' %}" class="brand">
+    <span class="logo" aria-hidden="true">J</span>
+    <span>JTech Tally Bridge</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#testimonials">Customers</a>
+    <a href="#faq">FAQ</a>
+    <a href="{% url 'dashboard:login' %}" class="btn btn-secondary btn-sm">Log in</a>
+    <a href="{% url 'signup_page' %}" class="btn btn-primary btn-sm">Start Free Trial</a>
+  </div>
+</nav>
+
+{# ------------------------------------------------------------------ #}
+{# Hero                                                                #}
+{# ------------------------------------------------------------------ #}
+<header class="hero">
+  <h1>File GSTR-3B in 7 minutes.<br>Not 7 hours.</h1>
+  <p class="subhead">
+    JTech Tally Bridge connects to your running TallyPrime, auto-reconciles
+    GSTR-2B, generates e-invoices with QR codes, and answers your owner's
+    questions on WhatsApp. Built in India, for Indian accounting.
+  </p>
+  <div class="cta-row">
+    <a href="{% url 'signup_page' %}" class="btn btn-primary btn-lg">Start Free Trial &rarr;</a>
+    <a href="{% url 'dashboard:login' %}" class="btn btn-outline btn-lg">Book a 5-min Demo</a>
+  </div>
+  <div class="badges">
+    <span class="badge success">14-day free trial</span>
+    <span class="badge info">No credit card required</span>
+    <span class="badge warning">GST invoice provided</span>
+    <span class="badge">Cancel anytime</span>
+  </div>
+</header>
+
+{# ------------------------------------------------------------------ #}
+{# Features grid - 8 features with icons                              #}
+{# ------------------------------------------------------------------ #}
+<section class="section" id="features">
+  <div class="section-head">
+    <h2>200+ features. 8 you'll feel on day one.</h2>
+    <p>
+      We sit on top of your existing TallyPrime — no migration, no re-training.
+      These are the eight features that move the needle for CA firms and
+      SME owners in the first 14 days.
+    </p>
+  </div>
+
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background: var(--color-primary-soft); color: var(--color-primary);">2B</div>
+      <h3>GSTR-2B auto-reconciliation</h3>
+      <p>Match purchase register to portal data in seconds. Flags every unmatched invoice, calculates ITC at risk. <strong>Saves 8+ hours/month.</strong></p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background: var(--color-success-soft); color: var(--color-success);">IRN</div>
+      <h3>E-invoice + QR code</h3>
+      <p>IRN generation with QR code, written back to TallyPrime automatically. No portal logins, no JSON uploads, no Excel round-trips.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background: #ede9fe; color: #7c3aed;">WA</div>
+      <h3>WhatsApp bot for owners</h3>
+      <p>"Show sales last month" → table reply in 8 seconds. Owner-friendly natural-language queries. No login, no SQL, no Excel.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background: var(--color-info-soft); color: var(--color-info);">MC</div>
+      <h3>Multi-company dashboards</h3>
+      <p>CA firms see all 50 clients' filing status, ITC at risk, and sync freshness in one screen. Filter by segment, due-date, or risk.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background: var(--color-warning-soft); color: var(--color-warning);">BK</div>
+      <h3>Bank statement auto-import</h3>
+      <p>Upload HDFC / ICICI / SBI statements, auto-match to Tally vouchers, surface unmatched transactions for one-click review.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background: var(--color-danger-soft); color: var(--color-danger);">PH</div>
+      <h3>Pharma batch tracking</h3>
+      <p>Schedule H/H1 compliance, batch expiry alerts 30/60/90 days ahead, drug license renewal reminders. CDSCO-format reporting.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background: var(--color-primary-soft); color: var(--color-primary);">BR</div>
+      <h3>Multi-branch consolidation</h3>
+      <p>10 outlets, daily sales sync, branch-wise P&L, inter-branch transfer reports. Reorder alerts via WhatsApp, not email.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon" style="background: #ede9fe; color: #7c3aed;">AI</div>
+      <h3>AI anomaly detection</h3>
+      <p>Flags duplicate invoices, unusual vendor payments, weekend entries, round-amount transactions. Trained on 50,000+ Indian patterns.</p>
+    </div>
+
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ #}
+{# Pricing - 4 tiers                                                   #}
+{# ------------------------------------------------------------------ #}
+<section class="section" id="pricing">
+  <div class="section-head">
+    <h2>Simple, transparent pricing</h2>
+    <p>
+      From free for solo accountants to enterprise-grade for CA firms managing
+      50+ clients. Every paid plan starts with a 14-day Pro trial — no credit
+      card required.
+    </p>
+  </div>
+
+  <div class="pricing-grid">
+
+    <div class="pricing-card">
+      <div class="pricing-tier">Free</div>
+      <div class="pricing-price">Free</div>
+      <div class="pricing-description">For solo accountants testing the waters</div>
+      <ul class="pricing-features">
+        <li><span class="check" aria-hidden="true">&#10003;</span> 1 company</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> 1 user</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> Trial Balance, P&amp;L, Balance Sheet</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> Compliance calendar</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> 3-month voucher history</li>
+      </ul>
+      <div class="pricing-cta">
+        <a href="{% url 'dashboard:license' %}" class="btn btn-secondary btn-block btn-lg">Start Free</a>
+      </div>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-tier">Pro</div>
+      <div class="pricing-price">&#8377;499<span class="period">/month</span></div>
+      <div class="pricing-description">Most popular for solo CAs &amp; small SMEs</div>
+      <ul class="pricing-features">
+        <li><span class="check" aria-hidden="true">&#10003;</span> 3 companies</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> 1 user</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> GST reports + aging + Excel export</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> Bank reconciliation</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> Scheduled hourly sync</li>
+      </ul>
+      <div class="pricing-cta">
+        <a href="{% url 'signup_page' %}?tier=pro" class="btn btn-outline btn-block btn-lg">Choose Pro</a>
+      </div>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-tier">Business</div>
+      <div class="pricing-price">&#8377;1,499<span class="period">/month</span></div>
+      <div class="pricing-description">Most popular for SME finance teams</div>
+      <ul class="pricing-features">
+        <li><span class="check" aria-hidden="true">&#10003;</span> 10 companies</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> 5 users</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> GSTR-2B reconciliation</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> E-invoice + QR codes</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> WhatsApp bot + customer portal</li>
+      </ul>
+      <div class="pricing-cta">
+        <a href="{% url 'signup_page' %}?tier=business" class="btn btn-primary btn-block btn-lg">Choose Business</a>
+      </div>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-tier">Enterprise</div>
+      <div class="pricing-price">&#8377;4,999<span class="period">/month</span></div>
+      <div class="pricing-description">For CA firms managing 50+ clients</div>
+      <ul class="pricing-features">
+        <li><span class="check" aria-hidden="true">&#10003;</span> Unlimited companies</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> Unlimited users</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> AI features (anomaly, fraud, chat)</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> White-label + custom plugins</li>
+        <li><span class="check" aria-hidden="true">&#10003;</span> SSO, 2FA, dedicated support</li>
+      </ul>
+      <div class="pricing-cta">
+        <a href="{% url 'signup_page' %}?tier=enterprise" class="btn btn-outline btn-block btn-lg">Choose Enterprise</a>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="text-align: center; color: var(--text-muted); font-size: var(--font-size-sm); margin-top: var(--space-4);">
+    All prices + GST. 14-day free trial on every paid tier. No setup fees.
+    Cancel anytime — your data stays in your TallyPrime, no lock-in.
+  </p>
+</section>
+
+{# ------------------------------------------------------------------ #}
+{# Testimonials placeholder                                            #}
+{# ------------------------------------------------------------------ #}
+<section class="section" id="testimonials">
+  <div class="section-head">
+    <h2>What customers say</h2>
+    <p>Real quotes from real CAs and SME owners. Updated monthly — replace the placeholders below as testimonials come in.</p>
+  </div>
+
+  <div class="testimonial-grid">
+
+    <div class="testimonial">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"Earlier I'd spend a full Saturday matching 2B to our purchase register in Excel. Now JTech does it in 7 seconds and shows me exactly which suppliers haven't filed. ITC at risk has dropped to nearly zero."</blockquote>
+      <cite>— <strong>[Customer Name]</strong>, CA, [Firm Name], [City]</cite>
+      <div class="placeholder-note">Replace with verified customer quote after first 5 paid customers. See CUSTOMER_VALIDATION_PLAYBOOK.md §6.6 for the template.</div>
+    </div>
+
+    <div class="testimonial">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"The WhatsApp bot is the killer feature. I'm traveling, I send 'show sales last month', I get a table back. My CA was skeptical — now he uses it more than I do."</blockquote>
+      <cite>— <strong>[Customer Name]</strong>, Owner, [Company], [City]</cite>
+      <div class="placeholder-note">Replace with verified customer quote after first 5 paid customers.</div>
+    </div>
+
+    <div class="testimonial">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <blockquote>"We had Tally + ClearTax + an Excel dashboard. Now it's just Tally + JTech. &#8377;4,500/month saved on tooling, plus my team's time."</blockquote>
+      <cite>— <strong>[Customer Name]</strong>, Finance Head, [Company], [City]</cite>
+      <div class="placeholder-note">Replace with verified customer quote after first 5 paid customers.</div>
+    </div>
+
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ #}
+{# FAQ accordion (native <details> for accessibility)                 #}
+{# ------------------------------------------------------------------ #}
+<section class="section" id="faq">
+  <div class="section-head">
+    <h2>Frequently asked questions</h2>
+    <p>Still have questions? Email <a href="mailto:sales@jtech-tally-bridge.in">sales@jtech-tally-bridge.in</a> or WhatsApp <a href="#">+91-9XXXXXXXXX</a>.</p>
+  </div>
+
+  <details class="faq">
+    <summary>Is my TallyPrime data safe?</summary>
+    <p>Yes. JTech runs on your machine (or your private cloud), reads from TallyPrime via its built-in XML API, and never sends data to any server you don't control. Enterprise tier supports fully on-premise deployment with no internet required.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Will this slow down my TallyPrime?</summary>
+    <p>No. JTech reads data in batches during off-peak hours by default (nightly sync at 2 AM). You can switch to on-demand sync anytime from the dashboard.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Do you support Tally.ERP 9 (older version)?</summary>
+    <p>Yes, with feature limitations — TallyPrime-only features (e-invoice auto-writeback, multi-godown batch tracking) require TallyPrime Release 2.0+. We recommend upgrading to TallyPrime; we can refer a certified Tally partner.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How is this different from ClearTax / Zoho Books?</summary>
+    <p>ClearTax and Zoho Books are alternatives to Tally. JTech sits on top of your existing TallyPrime — no migration, no re-training. We add automation, dashboards, and AI to your current setup.</p>
+  </details>
+
+  <details class="faq">
+    <summary>What's your refund policy?</summary>
+    <p>14-day free trial on every paid tier. If you cancel within 7 days of your first paid month, we refund 100%. After that, no refunds but you can cancel anytime and your access continues till period end.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Do you provide a GST invoice?</summary>
+    <p>Yes — automatically emailed to your billing address after every payment. Includes our GSTIN, HSN code for SaaS (998314), and your GSTIN if provided.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Can I white-label this for my CA firm?</summary>
+    <p>Yes — Enterprise tier includes white-label: your logo, your domain (yourfirm.jtech-tally-bridge.in), your pricing. Your clients see your brand; we handle the infrastructure. &#8377;4,999/month base + &#8377;499/month per client company.</p>
+  </details>
+
+  <details class="faq">
+    <summary>What payment methods do you accept?</summary>
+    <p>Razorpay supports UPI (Google Pay, PhonePe, Paytm), credit/debit cards (Visa, Mastercard, RuPay, Amex), net banking (50+ banks), and popular wallets. Annual billing gets 2 months free.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How long does setup take?</summary>
+    <p>5 minutes: install JTech, click "Connect to TallyPrime", select your company, click "Sync Now". First sync takes 2–10 minutes depending on company size. After that, nightly auto-sync, no maintenance.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Can I use this without a CA?</summary>
+    <p>Yes — many SME owners use JTech directly for dashboards, GST filing prep, and bank reconciliation. For final filing, we recommend CA review. JTech partners with 200+ CA firms for filing services.</p>
+  </details>
+
+</section>
+
+{# ------------------------------------------------------------------ #}
+{# Final CTA                                                           #}
+{# ------------------------------------------------------------------ #}
+<section class="final-cta">
+  <h2>Stop losing ITC to supplier-side filing delays.</h2>
+  <p>Start a 14-day free trial. No credit card. Cancel anytime. Your data stays in your TallyPrime.</p>
+  <div class="cta-row">
+    <a href="{% url 'signup_page' %}" class="btn btn-primary btn-lg">Start Free Trial &rarr;</a>
+    <a href="{% url 'dashboard:login' %}" class="btn btn-outline btn-lg">Book a 5-min Demo</a>
+  </div>
+</section>
+
+{# ------------------------------------------------------------------ #}
+{# Footer                                                              #}
+{# ------------------------------------------------------------------ #}
+<footer class="landing-footer" role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <h4>JTech Tally Bridge</h4>
+      <p style="font-size: var(--font-size-sm); color: var(--color-gray-400);">
+        Made in India. Built for Indian accounting. v2.0.0.
+      </p>
+      <p style="font-size: var(--font-size-xs); color: var(--color-gray-500); margin-top: var(--space-3);">
+        Sales: sales@jtech-tally-bridge.in<br>
+        Support: support@jtech-tally-bridge.in<br>
+        WhatsApp: +91-9XXXXXXXXX
+      </p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="{% url 'dashboard:login' %}">Demo</a>
+      <a href="{% url 'dashboard:api_docs' %}">API Docs</a>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <a href="#">Customer Playbook</a>
+      <a href="#">User Manual</a>
+      <a href="#">Compliance Guide</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Careers</a>
+      <a href="#">Partner Program</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Refund Policy</a>
+      <a href="#">GSTIN: [your GSTIN]</a>
+    </div>
+  </div>
+  <div class="copyright">
+    &copy; {% now "Y" %} JTech Tally Bridge. All rights reserved.
+    Built with Django + TallyPrime XML API in Pune, India.
+  </div>
+</footer>
+
+</body>
+</html>

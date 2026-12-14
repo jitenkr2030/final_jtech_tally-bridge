@@ -1,0 +1,36 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Permissions{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>User Permissions</h2>
+  {% if matrix %}
+  <table>
+    <thead>
+      <tr>
+        <th>User</th>
+        {% for m in modules %}<th>{{ m }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for username, perms in matrix.items %}
+      <tr>
+        <td><strong>{{ username }}</strong></td>
+        {% for m in modules %}
+        <td>{{ perms|default:"-" }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="empty">No explicit permissions set. Default: admin access for everyone.</p>
+  {% endif %}
+</div>
+<div class="card">
+  <h3>Grant Role</h3>
+  <p class="muted">Use CLI: <code>python main.py grant-role &lt;username&gt; --role &lt;role&gt;</code></p>
+  <p>Available roles: admin, accountant, viewer, auditor</p>
+  <p>Available modules: {{ modules|join:", " }}</p>
+  <p>Levels: {{ levels|join:", " }}</p>
+</div>
+{% endblock %}

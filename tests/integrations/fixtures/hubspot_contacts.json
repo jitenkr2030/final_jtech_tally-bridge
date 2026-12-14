@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "id": "8501",
+      "properties": {
+        "firstname": "Riya",
+        "lastname": "Shah",
+        "email": "riya.shah@example.com",
+        "phone": "+919876543210",
+        "company": "Shah & Sons",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "lifecyclestage": "customer"
+      },
+      "createdAt": "2024-11-15T12:00:00.000Z",
+      "updatedAt": "2024-11-15T12:00:00.000Z",
+      "archived": false
+    },
+    {
+      "id": "8502",
+      "properties": {
+        "firstname": "Siddharth",
+        "lastname": "Rao",
+        "email": "sid.rao@example.com",
+        "phone": "+919876511234",
+        "company": "Rao Solutions Pvt Ltd",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "lifecyclestage": "lead"
+      },
+      "createdAt": "2024-11-15T12:30:00.000Z",
+      "updatedAt": "2024-11-15T12:30:00.000Z",
+      "archived": false
+    }
+  ],
+  "paging": {
+    "next": {
+      "after": "2",
+      "link": "?after=2"
+    }
+  }
+}

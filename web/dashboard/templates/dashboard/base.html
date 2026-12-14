@@ -1,0 +1,226 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="JTech Tally Bridge - production-grade TallyPrime connector with accounting intelligence, GST compliance, and self-service billing.">
+<meta name="theme-color" content="#2563eb">
+<meta name="color-scheme" content="light dark">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>{% block title %}JTech Tally Bridge{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'mobile.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="app-shell">
+
+  {# ---------------------------------------------------------------------- #}
+  {# Navbar                                                                 #}
+  {# ---------------------------------------------------------------------- #}
+  <header class="app-navbar" role="banner">
+    <button class="navbar-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-controls="app-sidebar"
+            aria-expanded="false"
+            onclick="document.getElementById('app-sidebar').classList.toggle('open');
+                     document.getElementById('sidebar-backdrop').classList.toggle('open');
+                     this.setAttribute('aria-expanded',
+                       this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');">
+      <span></span>
+    </button>
+
+    <a href="{% url 'dashboard:index' %}" class="navbar-brand">
+      <span class="logo" aria-hidden="true">J</span>
+      <span class="brand-text">JTech Tally Bridge</span>
+    </a>
+
+    <div class="navbar-search" role="search">
+      <input type="search"
+             id="navbar-search"
+             name="q"
+             placeholder="Search ledgers, vouchers, reports..."
+             aria-label="Search">
+    </div>
+
+    <div class="navbar-spacer"></div>
+
+    <div class="navbar-actions">
+      {% if company %}
+        <div class="company-selector" title="Active company">
+          <span class="indicator" aria-hidden="true"></span>
+          <span class="truncate">{{ company.name }}</span>
+        </div>
+      {% endif %}
+
+      <a href="{% url 'dashboard:sync_dashboard' %}"
+         class="icon-button"
+         aria-label="Sync status"
+         title="Sync status">
+        <span aria-hidden="true">?</span>
+      </a>
+
+      <a href="#"
+         class="icon-button"
+         aria-label="Notifications"
+         title="Notifications">
+        <span aria-hidden="true">?</span>
+        <span class="badge-dot" aria-hidden="true"></span>
+      </a>
+
+      <div class="user-menu" title="{{ user.username|default:'Guest' }}">
+        <span class="user-avatar" aria-hidden="true">
+          {{ user.username|default:"G"|slice:":1"|upper }}
+        </span>
+        <span class="username">{{ user.username|default:"Guest" }}</span>
+      </div>
+    </div>
+  </header>
+
+  {# ---------------------------------------------------------------------- #}
+  {# Sidebar                                                                #}
+  {# ---------------------------------------------------------------------- #}
+  <nav class="app-sidebar"
+       id="app-sidebar"
+       aria-label="Primary navigation">
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Workspace</div>
+      <a href="{% url 'dashboard:index' %}" class="sidebar-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+        <span class="icon" aria-hidden="true">?</span> Dashboard
+      </a>
+      <a href="{% url 'dashboard:index' %}#companies" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Companies
+      </a>
+      <a href="{% url 'dashboard:ledgers' %}" class="sidebar-link {% if request.resolver_match.url_name == 'ledgers' %}active{% endif %}">
+        <span class="icon" aria-hidden="true">?</span> Ledgers
+      </a>
+      <a href="{% url 'dashboard:vouchers' %}" class="sidebar-link {% if request.resolver_match.url_name == 'vouchers' %}active{% endif %}">
+        <span class="icon" aria-hidden="true">?</span> Vouchers
+      </a>
+      <a href="{% url 'dashboard:reports' %}" class="sidebar-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+        <span class="icon" aria-hidden="true">?</span> Reports
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Compliance</div>
+      <a href="{% url 'dashboard:reports' %}?type=gstr1" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> GST Returns
+      </a>
+      <a href="{% url 'dashboard:reports' %}?type=reconcile" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Reconciliation
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Integrations</div>
+      <a href="{% url 'dashboard:mobile_dashboard' %}" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Mobile
+      </a>
+      <a href="{% url 'dashboard:mis_dashboard' %}" class="sidebar-link {% if request.resolver_match.url_name == 'mis_dashboard' %}active{% endif %}">
+        <span class="icon" aria-hidden="true">?</span> MIS Dashboard
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Industries</div>
+      <a href="{% url 'dashboard:batch_tracking' %}" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Pharma / Retail
+      </a>
+      <a href="{% url 'dashboard:financial_statements' %}" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Manufacturing
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Administration</div>
+      <a href="{% url 'dashboard:audit_log' %}" class="sidebar-link {% if request.resolver_match.url_name == 'audit_log' %}active{% endif %}">
+        <span class="icon" aria-hidden="true">?</span> Audit Log
+      </a>
+      <a href="{% url 'dashboard:workflow' %}" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Workflow
+      </a>
+      <a href="{% url 'dashboard:permissions' %}" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Permissions
+      </a>
+      <a href="{% url 'dashboard:profiles' %}" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Settings
+      </a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-heading">Billing</div>
+      <a href="{% url 'pricing_page' %}" class="sidebar-link {% if request.resolver_match.url_name == 'pricing_page' %}active{% endif %}">
+        <span class="icon" aria-hidden="true">?</span> Pricing
+      </a>
+      <a href="{% url 'pricing_page' %}#signup" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> Sign Up
+      </a>
+      <a href="{% url 'dashboard:license' %}" class="sidebar-link {% if request.resolver_match.url_name == 'license' %}active{% endif %}">
+        <span class="icon" aria-hidden="true">?</span> License
+      </a>
+      <a href="{% url 'dashboard:api_docs' %}" class="sidebar-link">
+        <span class="icon" aria-hidden="true">?</span> API Docs
+      </a>
+    </div>
+  </nav>
+  <div class="sidebar-backdrop"
+       id="sidebar-backdrop"
+       onclick="document.getElementById('app-sidebar').classList.remove('open');
+                this.classList.remove('open');"></div>
+
+  {# ---------------------------------------------------------------------- #}
+  {# Main content                                                           #}
+  {# ---------------------------------------------------------------------- #}
+  <main class="app-main" id="main-content" role="main">
+    <div class="container">
+      {% block breadcrumbs %}{% endblock %}
+
+      {% if messages %}
+        <div class="flash-container" role="status" aria-live="polite">
+          {% for message in messages %}
+            <div class="flash flash-{{ message.tags|default:'info' }}">
+              <span>{{ message }}</span>
+              <button class="flash-close"
+                      type="button"
+                      aria-label="Dismiss notification"
+                      onclick="this.parentElement.remove();">&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  {# ---------------------------------------------------------------------- #}
+  {# Footer                                                                 #}
+  {# ---------------------------------------------------------------------- #}
+  <footer class="app-footer" role="contentinfo">
+    <div>
+      &copy; {% now "Y" %} JTech Tally Bridge v2.0.0 &middot;
+      <a href="{% url 'dashboard:api_docs' %}">API</a> &middot;
+      <a href="{% url 'pricing_page' %}">Pricing</a>
+    </div>
+    <div class="tier-indicator">
+      {% if request.license %}
+        <span class="badge active">{{ request.tier|default:'pro'|upper }}</span>
+        License active
+      {% elif request.is_trial %}
+        <span class="badge warning">TRIAL</span>
+        Pro preview
+      {% else %}
+        <span class="badge">FREE</span>
+        Upgrade for full access
+      {% endif %}
+    </div>
+  </footer>
+</div>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

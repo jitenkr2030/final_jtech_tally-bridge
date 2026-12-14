@@ -1,0 +1,55 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-cov pytest-django
+
+      - name: Generate RSA test keypair
+        run: python scripts/generate_keypair.py
+
+      - name: Run unit tests
+        env:
+          DJANGO_DEBUG: "True"
+          DATABASE_PATH: /tmp/test_jtech.sqlite3
+        run: |
+          python -m pytest tests/ -v --tb=short --cov=. --cov-config=.coveragerc --cov-report=term-missing --cov-report=xml
+
+      - name: Run smoke test
+        env:
+          DATABASE_PATH: /tmp/smoke_jtech.sqlite3
+        run: python scripts/smoke_test.py
+
+      - name: Django system check
+        env:
+          DJANGO_DEBUG: "True"
+        run: python manage.py check
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+        if: matrix.python-version == '3.12'
+        with:
+          file: ./coverage.xml
+          fail_ci_if_error: false

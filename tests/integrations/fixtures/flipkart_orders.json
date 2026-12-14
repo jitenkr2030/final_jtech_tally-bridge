@@ -1,0 +1,54 @@
+{
+  "orderItems": [
+    {
+      "orderId": "OD123456789",
+      "orderDate": "2024-11-15T10:30:00+05:30",
+      "buyerName": "Rahul Sharma",
+      "totalPrice": 1499.00,
+      "status": "APPROVED",
+      "items": [
+        {
+          "sku": "TSHIRT-RED-M",
+          "title": "Cotton T-Shirt Red Medium",
+          "quantity": 2,
+          "sellingPrice": 1499.00
+        }
+      ],
+      "paymentType": "PREPAID",
+      "buyerPincode": "560001",
+      "buyerCity": "Bengaluru",
+      "buyerState": "Karnataka"
+    },
+    {
+      "orderId": "OD123456790",
+      "orderDate": "2024-11-15T11:45:00+05:30",
+      "buyerName": "Priya Verma",
+      "totalPrice": 2499.00,
+      "status": "PACKED",
+      "items": [
+        {
+          "sku": "MOUSE-WIRELESS",
+          "title": "Wireless Optical Mouse",
+          "quantity": 1,
+          "sellingPrice": 1299.00
+        },
+        {
+          "sku": "KB-USB",
+          "title": "USB Keyboard",
+          "quantity": 1,
+          "sellingPrice": 1200.00
+        }
+      ],
+      "paymentType": "COD",
+      "buyerPincode": "110001",
+      "buyerCity": "New Delhi",
+      "buyerState": "Delhi"
+    }
+  ],
+  "pagination": {
+    "pageSize": 100,
+    "pageNumber": 1,
+    "totalPages": 1,
+    "totalCount": 2
+  }
+}

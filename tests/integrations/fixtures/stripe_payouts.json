@@ -1,0 +1,35 @@
+{
+  "object": "list",
+  "url": "/v1/payouts",
+  "has_more": false,
+  "data": [
+    {
+      "id": "po_1QxyzABC1234567",
+      "object": "payout",
+      "amount": 499900,
+      "currency": "inr",
+      "arrival_date": 1731637800,
+      "destination": "ba_1QabcDEF7890",
+      "method": "standard",
+      "source_type": "card",
+      "status": "paid",
+      "type": "bank_account",
+      "created": 1731551000,
+      "statement_descriptor": "Stripe payout"
+    },
+    {
+      "id": "po_1QxyzABC1234568",
+      "object": "payout",
+      "amount": 199900,
+      "currency": "inr",
+      "arrival_date": 1731724200,
+      "destination": "ba_1QabcDEF7891",
+      "method": "standard",
+      "source_type": "card",
+      "status": "paid",
+      "type": "bank_account",
+      "created": 1731551100,
+      "statement_descriptor": "Stripe payout"
+    }
+  ]
+}

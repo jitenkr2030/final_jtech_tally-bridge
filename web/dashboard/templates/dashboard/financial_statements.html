@@ -1,0 +1,46 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Financial Statements{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Financial Statements (ICAI / Schedule III)</h2>
+  <form method="get">
+    <div class="form-row">
+      <label>Type</label>
+      <select name="type">
+        <option value="nce" {% if entity_type == "nce" %}selected{% endif %}>NCE (Non-Corporate)</option>
+        <option value="corporate" {% if entity_type == "corporate" %}selected{% endif %}>Corporate (Schedule III)</option>
+      </select>
+      <label>From</label><input type="date" name="from" value="{{ from }}">
+      <label>To</label><input type="date" name="to" value="{{ to }}">
+      <button class="btn" type="submit">Generate</button>
+    </div>
+  </form>
+</div>
+{% if report %}
+{% if report.error %}
+<div class="card"><p class="error">{{ report.error }}</p></div>
+{% else %}
+<div class="card">
+  <h3>{{ report.format|upper }} — {{ report.from }} to {{ report.to }}</h3>
+  <h4>P&L Summary</h4>
+  <table>
+    <thead><tr><th>Item</th><th style="text-align:right;">Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue (Sales)</td><td style="text-align:right;">₹{{ report.profit_and_loss.revenue.sales|floatformat:2 }}</td></tr>
+      <tr><td>Other Expenses</td><td style="text-align:right;">₹{{ report.profit_and_loss.expenses.other_expenses|floatformat:2 }}</td></tr>
+      <tr><td><strong>Net Profit</strong></td><td style="text-align:right;"><strong>₹{{ report.profit_and_loss.net_profit|floatformat:2 }}</strong></td></tr>
+    </tbody>
+  </table>
+  <h4>Balance Sheet Summary</h4>
+  <table>
+    <thead><tr><th>Section</th><th style="text-align:right;">Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Equity & Liabilities</td><td style="text-align:right;">₹{{ report.balance_sheet.totals.equity_and_liabilities_total|floatformat:2 }}</td></tr>
+      <tr><td>Assets</td><td style="text-align:right;">₹{{ report.balance_sheet.totals.assets_total|floatformat:2 }}</td></tr>
+      <tr><td><strong>Difference</strong></td><td style="text-align:right;"><strong>₹{{ report.balance_sheet.difference|floatformat:2 }}</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

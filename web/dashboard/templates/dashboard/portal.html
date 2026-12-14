@@ -1,0 +1,47 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Customer Statement{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Customer Statement</h2>
+  <div class="kv"><span class="k">Customer</span><span>{{ customer_name }}</span></div>
+  <div class="kv"><span class="k">Outstanding</span><span>₹{{ outstanding|floatformat:2 }}</span></div>
+  <div class="kv"><span class="k">Total Invoiced</span><span>₹{{ total_invoiced|floatformat:2 }}</span></div>
+  <div class="kv"><span class="k">Total Received</span><span>₹{{ total_received|floatformat:2 }}</span></div>
+</div>
+
+<div class="card">
+  <h3>Recent Invoices</h3>
+  {% if invoices %}
+  <table>
+    <thead><tr><th>Invoice #</th><th>Date</th><th style="text-align:right;">Amount</th><th>Narration</th></tr></thead>
+    <tbody>
+      {% for inv in invoices %}
+      <tr><td>{{ inv.voucher_number }}</td><td>{{ inv.voucher_date }}</td>
+        <td style="text-align:right;">₹{{ inv.amount|floatformat:2 }}</td>
+        <td>{{ inv.narration|default:"-" }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="empty">No invoices found.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Recent Payments</h3>
+  {% if receipts %}
+  <table>
+    <thead><tr><th>Receipt #</th><th>Date</th><th style="text-align:right;">Amount</th><th>Narration</th></tr></thead>
+    <tbody>
+      {% for rec in receipts %}
+      <tr><td>{{ rec.voucher_number }}</td><td>{{ rec.voucher_date }}</td>
+        <td style="text-align:right;">₹{{ rec.amount|floatformat:2 }}</td>
+        <td>{{ rec.narration|default:"-" }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="empty">No payments found.</p>
+  {% endif %}
+</div>
+{% endblock %}

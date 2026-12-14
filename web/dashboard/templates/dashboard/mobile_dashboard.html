@@ -1,0 +1,80 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}Mobile Dashboard{% endblock %}
+{% block content %}
+
+<!-- Mobile-optimized KPI cards -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;">
+  <div class="card" style="padding:12px;text-align:center;">
+    <div style="font-size:11px;color:#6a737d;">REVENUE</div>
+    <div style="font-size:18px;font-weight:bold;color:#1a7f37;">₹{{ report.kpis.revenue_mtd|floatformat:0|default:"0" }}</div>
+    <div style="font-size:10px;color:#6a737d;">MTD</div>
+  </div>
+  <div class="card" style="padding:12px;text-align:center;">
+    <div style="font-size:11px;color:#6a737d;">EXPENSES</div>
+    <div style="font-size:18px;font-weight:bold;color:#cf222e;">₹{{ report.kpis.expenses_mtd|floatformat:0|default:"0" }}</div>
+    <div style="font-size:10px;color:#6a737d;">MTD</div>
+  </div>
+  <div class="card" style="padding:12px;text-align:center;">
+    <div style="font-size:11px;color:#6a737d;">DEBTORS</div>
+    <div style="font-size:18px;font-weight:bold;">₹{{ report.kpis.debtors_outstanding|floatformat:0|default:"0" }}</div>
+  </div>
+  <div class="card" style="padding:12px;text-align:center;">
+    <div style="font-size:11px;color:#6a737d;">CASH+BANK</div>
+    <div style="font-size:18px;font-weight:bold;color:#2f6feb;">₹{{ report.kpis.cash_bank_balance|floatformat:0|default:"0" }}</div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card">
+  <h3 style="font-size:14px;">Quick Actions</h3>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+    <a href="{% url 'dashboard:reports' %}" class="btn secondary" style="text-align:center;font-size:12px;padding:10px;">📊 Reports</a>
+    <a href="{% url 'dashboard:workflow' %}" class="btn secondary" style="text-align:center;font-size:12px;padding:10px;">✓ Approvals</a>
+    <a href="{% url 'dashboard:sync_dashboard' %}" class="btn secondary" style="text-align:center;font-size:12px;padding:10px;">🔄 Sync</a>
+    <a href="{% url 'dashboard:vouchers' %}" class="btn secondary" style="text-align:center;font-size:12px;padding:10px;">📋 Vouchers</a>
+    <a href="{% url 'dashboard:ledgers' %}" class="btn secondary" style="text-align:center;font-size:12px;padding:10px;">📖 Ledgers</a>
+    <a href="{% url 'dashboard:license' %}" class="btn secondary" style="text-align:center;font-size:12px;padding:10px;">🔑 License</a>
+  </div>
+</div>
+
+<!-- Alerts -->
+{% if report.alerts %}
+<div class="card">
+  <h3 style="font-size:14px;">🔔 Alerts ({{ report.alerts|length }})</h3>
+  {% for a in report.alerts %}
+  <div style="padding:8px;border-left:3px solid {% if a.level == 'warning' %}#d39b00{% elif a.level == 'critical' %}#cf222e{% else %}#2f6feb{% endif %};margin-bottom:6px;font-size:12px;">
+    <strong>{{ a.type|upper }}</strong>: {{ a.message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- Top Customers -->
+{% if report.top_5_customers %}
+<div class="card">
+  <h3 style="font-size:14px;">🏆 Top Customers</h3>
+  <table style="font-size:12px;">
+    <tbody>
+      {% for c in report.top_5_customers %}
+      <tr>
+        <td style="padding:4px;">{{ forloop.counter }}. {{ c.customer|truncatechars:20 }}</td>
+        <td style="text-align:right;padding:4px;">₹{{ c.total_sales|floatformat:0 }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<!-- AI Quick Query -->
+<div class="card">
+  <h3 style="font-size:14px;">🤖 AI Query</h3>
+  <form action="/api/ai/chat/" method="get" target="_blank">
+    <input type="text" name="question" placeholder="Ask: Today's sales, Top 5 customers..."
+           style="width:100%;padding:10px;font-size:14px;border:1px solid #e1e4e8;border-radius:6px;margin-bottom:8px;">
+    <button class="btn" type="submit" style="width:100%;">Ask</button>
+  </form>
+</div>
+
+{% endblock %}

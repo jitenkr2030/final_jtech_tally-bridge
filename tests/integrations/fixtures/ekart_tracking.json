@@ -1,0 +1,40 @@
+{
+  "awb": "FMP1234567890",
+  "merchant_id": "EKM54321",
+  "shipment_id": "EKM-SHP-2024-001",
+  "status": "IN_TRANSIT",
+  "current_location": {
+    "hub": "Bengaluru DC",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "pincode": "560001"
+  },
+  "expected_delivery": "2024-11-18",
+  "pickup_date": "2024-11-15",
+  "track_history": [
+    {
+      "scan": "PICKED_UP",
+      "location": "Mumbai Warehouse",
+      "timestamp": "2024-11-15T09:30:00+05:30",
+      "description": "Shipment picked up from merchant"
+    },
+    {
+      "scan": "IN_TRANSIT",
+      "location": "Bengaluru DC",
+      "timestamp": "2024-11-15T14:15:00+05:30",
+      "description": "Shipment arrived at distribution center"
+    }
+  ],
+  "consignee": {
+    "name": "Rahul Sharma",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "pincode": "560001"
+  },
+  "package": {
+    "weight": 0.5,
+    "length": 10,
+    "breadth": 10,
+    "height": 5
+  }
+}

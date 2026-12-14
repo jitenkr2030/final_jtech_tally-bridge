@@ -1,0 +1,35 @@
+{
+  "code": "PAYMENT_SUCCESS",
+  "message": "Settlements fetched successfully",
+  "data": {
+    "settlements": [
+      {
+        "settlementId": "PHP-SET-20241115-001",
+        "merchantId": "MID87654321",
+        "amount": 499900,
+        "currency": "INR",
+        "settledOn": "2024-11-15",
+        "utr": "UTR123456789012",
+        "paymentCount": 12,
+        "status": "SETTLED",
+        "fees": 8500,
+        "gstOnFees": 1530
+      },
+      {
+        "settlementId": "PHP-SET-20241115-002",
+        "merchantId": "MID87654321",
+        "amount": 199900,
+        "currency": "INR",
+        "settledOn": "2024-11-15",
+        "utr": "UTR987654321098",
+        "paymentCount": 5,
+        "status": "SETTLED",
+        "fees": 3400,
+        "gstOnFees": 612
+      }
+    ],
+    "totalSettlements": 2,
+    "totalAmount": 699800,
+    "totalFees": 11900
+  }
+}

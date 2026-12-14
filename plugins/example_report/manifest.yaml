@@ -1,0 +1,5 @@
+name: example_report
+type: report
+entry: main.generate
+description: Example custom report plugin
+required_tier: enterprise

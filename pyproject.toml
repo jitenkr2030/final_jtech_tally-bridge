@@ -1,0 +1,44 @@
+[tool.black]
+line-length = 100
+target-version = ['py312', 'py313']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  | diagnostics
+  | data
+  | __pycache__
+  | .venv
+  | backups
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["core", "modules", "reports", "services", "storage", "web", "config", "integrations", "compliance", "ai"]
+sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
+skip_glob = ["diagnostics/*", "data/*", ".venv/*"]
+
+[tool.flake8]
+max-line-length = 120
+extend-ignore = ["E203", "W503", "E501"]
+max-complexity = 15
+exclude = ["diagnostics", "data", "__pycache__", ".venv", "backups", "migrations"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+no_strict_optional = true
+warn_unused_configs = true
+exclude = "diagnostics/|data/|backups/"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "web.settings"
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]

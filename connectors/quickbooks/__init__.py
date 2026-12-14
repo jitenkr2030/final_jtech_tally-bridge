@@ -1,0 +1,1 @@
+from connectors.quickbooks.client import QuickBooksConnector

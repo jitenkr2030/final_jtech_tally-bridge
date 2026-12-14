@@ -1,0 +1,63 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Bill-wise Outstanding{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Bill-by-Bill Outstanding</h2>
+  <form method="get">
+    <div class="form-row">
+      <label>Party Type</label>
+      <select name="party_type">
+        <option value="debtors" {% if party_type == "debtors" %}selected{% endif %}>Debtors</option>
+        <option value="creditors" {% if party_type == "creditors" %}selected{% endif %}>Creditors</option>
+      </select>
+      <label>As on</label>
+      <input type="date" name="as_on" value="{{ as_on }}">
+      <button class="btn" type="submit">Generate</button>
+    </div>
+  </form>
+</div>
+
+{% if report %}
+{% if report.error %}
+<div class="card"><p class="error">{{ report.error }}</p></div>
+{% else %}
+<div class="card">
+  <h3>Summary</h3>
+  <div class="kv"><span class="k">Total bills</span><span>{{ report.summary.total_bills }}</span></div>
+  <div class="kv"><span class="k">Total outstanding</span><span>₹{{ report.summary.total_outstanding|floatformat:2 }}</span></div>
+  <div class="kv"><span class="k">Total settled</span><span>₹{{ report.summary.total_settled|floatformat:2 }}</span></div>
+
+  <h4>Aging Summary</h4>
+  <table>
+    <thead><tr><th>Bucket</th><th style="text-align:right;">Amount</th></tr></thead>
+    <tbody>
+      {% for bucket, amount in report.aging_summary.items %}
+      <tr><td>{{ bucket }}</td><td style="text-align:right;">₹{{ amount|floatformat:2 }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Outstanding Bills</h3>
+  <table>
+    <thead><tr><th>Party</th><th>Bill #</th><th>Date</th><th style="text-align:right;">Amount</th><th style="text-align:right;">Settled</th><th style="text-align:right;">Outstanding</th><th>Days</th><th>Bucket</th></tr></thead>
+    <tbody>
+      {% for b in report.all_bills %}
+      <tr>
+        <td>{{ b.party }}</td>
+        <td>{{ b.bill_number }}</td>
+        <td>{{ b.bill_date }}</td>
+        <td style="text-align:right;">₹{{ b.bill_amount|floatformat:2 }}</td>
+        <td style="text-align:right;">₹{{ b.settled_amount|floatformat:2 }}</td>
+        <td style="text-align:right;">₹{{ b.outstanding|floatformat:2 }}</td>
+        <td>{{ b.days_outstanding|default:"-" }}</td>
+        <td>{{ b.aging_bucket }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

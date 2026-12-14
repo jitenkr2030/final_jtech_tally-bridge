@@ -1,0 +1,170 @@
+{% extends "dashboard/base.html" %}
+{% block title %}License{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>License Status</h2>
+
+  <div class="kv">
+    <span class="k">Current tier</span>
+    <span>
+      {% if is_paid %}
+        <span class="badge active">{{ tier|upper }}</span>
+      {% elif is_trial %}
+        <span class="badge" style="background:#fff3cd;color:#856404;">TRIAL (Pro)</span>
+      {% else %}
+        <span class="badge">FREE</span>
+      {% endif %}
+    </span>
+  </div>
+
+  {% if license %}
+  <div class="kv">
+    <span class="k">Customer</span>
+    <span>{{ license.customer_name }}</span>
+  </div>
+  <div class="kv">
+    <span class="k">Email</span>
+    <span>{{ license.customer_email }}</span>
+  </div>
+  <div class="kv">
+    <span class="k">License ID</span>
+    <span class="muted">{{ license.license_id }}</span>
+  </div>
+  <div class="kv">
+    <span class="k">Issued</span>
+    <span>{{ license.issued_at }}</span>
+  </div>
+  <div class="kv">
+    <span class="k">Expires</span>
+    <span>{{ license.expiry }} ({{ license.days_until_expiry }} days left)</span>
+  </div>
+  {% if license.is_in_grace_period %}
+    <p class="error" style="margin-top: 8px;">
+      License is in grace period. Renew before {{ license.expiry }} to avoid service interruption.
+    </p>
+  {% endif %}
+  <div class="kv">
+    <span class="k">Max companies</span>
+    <span>{{ license.max_companies }}</span>
+  </div>
+  <div class="kv">
+    <span class="k">Max users</span>
+    <span>{{ license.max_users }}</span>
+  </div>
+  <form method="post" action="{% url 'dashboard:license_deactivate' %}" style="margin-top: 12px;">
+    {% csrf_token %}
+    <button class="btn secondary" type="submit">Deactivate License</button>
+  </form>
+
+  {% elif trial_info %}
+  <div class="kv">
+    <span class="k">Trial started</span>
+    <span>{{ trial_info.started_at }}</span>
+  </div>
+  <div class="kv">
+    <span class="k">Trial expires</span>
+    <span>{{ trial_info.expires_at }}</span>
+  </div>
+  <div class="kv">
+    <span class="k">Days left</span>
+    <span><strong>{{ trial_info.days_left }}</strong> days</span>
+  </div>
+  {% if trial_info.expired %}
+    <p class="error" style="margin-top: 8px;">
+      Trial has expired. Purchase a license to continue using Pro features.
+    </p>
+  {% endif %}
+
+  {% else %}
+  <p class="muted" style="margin-top: 12px;">
+    No license active. You are on the <strong>Free</strong> tier.
+  </p>
+  {% endif %}
+</div>
+
+{% if not license %}
+<div class="card">
+  <h3>Activate a License</h3>
+  <p class="muted">
+    Upload the <code>.lic</code> file you received after purchase.
+  </p>
+  <form method="post" action="{% url 'dashboard:license_activate' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-row">
+      <label>License file</label>
+      <input type="file" name="license_file" accept=".lic,.json">
+    </div>
+    <div class="form-row">
+      <label>OR file path</label>
+      <input type="text" name="license_path" placeholder="/path/to/license.lic">
+    </div>
+    <button class="btn" type="submit">Activate License</button>
+  </form>
+</div>
+{% endif %}
+
+{% if is_free and not trial_started %}
+<div class="card">
+  <h3>Start 14-Day Pro Trial</h3>
+  <p class="muted">
+    Try all Pro tier features for 14 days. No card required.
+    Trial is limited to one per installation.
+  </p>
+  <form method="post" action="{% url 'dashboard:license_start_trial' %}">
+    {% csrf_token %}
+    <button class="btn" type="submit">Start Free Trial</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="card">
+  <h3>Current Tier Features ({{ features|length }})</h3>
+  <table>
+    <thead>
+      <tr><th>Feature</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for feature in features %}
+      <tr>
+        <td>{{ feature }}</td>
+        <td><span class="badge active">enabled</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Tier Comparison</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>Price (₹/month)</th>
+        <th>Companies</th>
+        <th>Users</th>
+        <th>Voucher history</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr {% if is_free %}style="background:#ddf4ff;"{% endif %}>
+        <td>Free</td><td>0</td><td>1</td><td>1 (CLI)</td><td>3 months</td>
+      </tr>
+      <tr {% if tier == 'pro' or tier == 'trial' %}style="background:#ddf4ff;"{% endif %}>
+        <td>Pro</td><td>499</td><td>3</td><td>1</td><td>Unlimited</td>
+      </tr>
+      <tr {% if tier == 'business' %}style="background:#ddf4ff;"{% endif %}>
+        <td>Business</td><td>1,499</td><td>10</td><td>5</td><td>Unlimited</td>
+      </tr>
+      <tr {% if tier == 'enterprise' %}style="background:#ddf4ff;"{% endif %}>
+        <td>Enterprise</td><td>4,999+</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted" style="margin-top: 8px;">
+    Annual billing (365 days) with 7-day grace period after expiry.
+  </p>
+</div>
+
+{% endblock %}

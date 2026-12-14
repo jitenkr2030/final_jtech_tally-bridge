@@ -1,0 +1,25 @@
+[run]
+source = core,modules,reports,services,storage,web,integrations,compliance,ai
+omit =
+    */diagnostics/*
+    */data/*
+    */__pycache__/*
+    */.venv/*
+    */backups/*
+    */tests/*
+    */migrations/*
+    manage.py
+    */setup.py
+
+[report]
+precision = 2
+show_missing = True
+skip_covered = False
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    if self.debug:
+    if __name__ == .__main__.:
+    raise NotImplementedError
+    if TYPE_CHECKING:
+    if 0:

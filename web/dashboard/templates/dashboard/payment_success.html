@@ -1,0 +1,153 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Payment Successful - JTech Tally Bridge{% endblock %}
+
+{% block breadcrumbs %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'dashboard:index' %}">Home</a>
+  <span class="separator">/</span>
+  <a href="{% url 'pricing_page' %}">Pricing</a>
+  <span class="separator">/</span>
+  <span class="current">Payment Successful</span>
+</nav>
+{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 720px; margin: 0 auto;">
+
+  {# Success hero #}
+  <section class="card" style="text-align: center;">
+    <div style="font-size: 64px; margin-bottom: var(--space-2); color: var(--color-success);" aria-hidden="true">?</div>
+    <h1>Payment successful!</h1>
+    <p class="muted text-lg mt-2">
+      Thank you{% if customer_name %}, {{ customer_name }}{% endif %}. Your
+      <strong>{{ tier_name|default:"Pro"|title }}</strong> license has been
+      generated and emailed to <strong>{{ customer_email }}</strong>.
+    </p>
+  </section>
+
+  {# License details #}
+  {% if license %}
+  <section class="card">
+    <div class="card-header">
+      <h2>License details</h2>
+      <span class="badge success">Active</span>
+    </div>
+    <div class="kv">
+      <span class="k">License ID</span>
+      <span><code>{{ license.license_id }}</code></span>
+    </div>
+    <div class="kv">
+      <span class="k">Tier</span>
+      <span class="badge active">{{ license.tier|upper }}</span>
+    </div>
+    <div class="kv">
+      <span class="k">Issued at</span>
+      <span>{{ license.issued_at }}</span>
+    </div>
+    <div class="kv">
+      <span class="k">Expires</span>
+      <span>{{ license.expiry_date }}</span>
+    </div>
+    {% if license.amount_paid %}
+    <div class="kv">
+      <span class="k">Amount paid</span>
+      <span>? {{ license.amount_paid|floatformat:2 }}
+        {% if license.currency %}{{ license.currency }}{% endif %}</span>
+    </div>
+    {% endif %}
+    {% if license.payment_id %}
+    <div class="kv">
+      <span class="k">Payment ID</span>
+      <span><code>{{ license.payment_id }}</code></span>
+    </div>
+    {% endif %}
+    {% if license.subscription_id %}
+    <div class="kv">
+      <span class="k">Subscription ID</span>
+      <span><code>{{ license.subscription_id }}</code></span>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {# Activation steps #}
+  <section class="card">
+    <div class="card-header"><h2>Activate your license</h2></div>
+    <p class="muted mb-4">
+      We've emailed the license file to <strong>{{ customer_email }}</strong>.
+      Here's how to activate it:
+    </p>
+
+    <div class="activity-feed">
+      <div class="activity-item">
+        <span class="activity-dot info" aria-hidden="true"></span>
+        <div class="activity-body">
+          <div class="activity-title">1. Download the license file</div>
+          <div class="activity-meta">Check your inbox (and spam folder) for an email
+            from billing@jtech-tally-bridge.example.com</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-dot info" aria-hidden="true"></span>
+        <div class="activity-body">
+          <div class="activity-title">2. Save the .lic file</div>
+          <div class="activity-meta">Save the attachment to a known path on the
+            machine where JTech Tally Bridge is installed.</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-dot info" aria-hidden="true"></span>
+        <div class="activity-body">
+          <div class="activity-title">3. Activate via CLI</div>
+          <div class="activity-meta">
+            <pre><code>python main.py activate-license /path/to/license.lic</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <span class="activity-dot success" aria-hidden="true"></span>
+        <div class="activity-body">
+          <div class="activity-title">4. Or via dashboard</div>
+          <div class="activity-meta">
+            Open the <a href="{% url 'dashboard:license' %}">License page</a> and
+            upload the .lic file using the form.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if license_file_path %}
+    <div class="alert alert-info mt-4">
+      <span class="alert-icon" aria-hidden="true">?</span>
+      <div class="alert-body">
+        <div class="alert-title">Direct download</div>
+        <div>You can also download the license file directly:</div>
+        <pre style="margin-top: var(--space-2);"><code>{{ license_file_path }}</code></pre>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  {# Next steps CTA #}
+  <section class="card" style="display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center;">
+    <a href="{% url 'dashboard:license' %}" class="btn btn-primary btn-lg">
+      Go to License page ?
+    </a>
+    <a href="{% url 'dashboard:index' %}" class="btn btn-secondary btn-lg">
+      Back to dashboard
+    </a>
+    <a href="{% url 'dashboard:api_docs' %}" class="btn btn-ghost btn-lg">
+      Read the docs
+    </a>
+  </section>
+
+  {# Subscription management note #}
+  <p class="text-center muted text-sm mt-6">
+    Need to manage your subscription (upgrade, pause, cancel)?
+    Visit <a href="{% url 'pricing_page' %}">pricing</a> and use the
+    customer portal, or reply to your license email.
+  </p>
+</div>
+
+{% endblock %}

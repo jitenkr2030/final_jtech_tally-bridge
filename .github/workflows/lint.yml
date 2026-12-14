@@ -1,0 +1,35 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install linting tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install black isort flake8 mypy
+
+      - name: Check formatting (black)
+        run: black --check --diff --line-length 100 core/ modules/ reports/ services/ storage/ web/ tests/ scripts/ main.py manage.py
+
+      - name: Check import order (isort)
+        run: isort --check-only --diff --profile black --line-length 100 core/ modules/ reports/ services/ storage/ web/ tests/ scripts/
+
+      - name: Lint (flake8)
+        run: flake8 core/ modules/ reports/ services/ storage/ web/ tests/ --max-line-length=120 --extend-ignore=E203,W503,E501 --max-complexity=15
+
+      - name: Type check (mypy)
+        run: mypy --ignore-missing-imports --no-strict-optional core/ reports/ services/ storage/ || true

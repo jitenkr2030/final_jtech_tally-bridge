@@ -1,0 +1,32 @@
+[
+  {
+    "QUERY_ID": "IM9988776654",
+    "SENDERNAME": "Rohit Mehta",
+    "SUBJECT": "Requirement for Industrial Pump",
+    "REQ_PRODUCT": "Industrial Water Pump 5HP",
+    "MOB": "9876543210",
+    "EMAIL": "rohit@example.com",
+    "CITY_NAME": "Ahmedabad",
+    "STATE": "Gujarat",
+    "COUNTRY_NAME": "India",
+    "DATE_TIME": "15-Nov-2024 10:30:00",
+    "MESSAGE": "Need 5HP industrial water pump with installation guide.",
+    "GLUSR_USR_COMPANYNAME": "Mehta Industries",
+    "TOTAL_BUYER_REPLIES": 0
+  },
+  {
+    "QUERY_ID": "IM9988776655",
+    "SENDERNAME": "Divya Nair",
+    "SUBJECT": "Inquiry for LED Bulbs Bulk",
+    "REQ_PRODUCT": "LED Bulb 9W (500 pcs)",
+    "MOB": "9876512345",
+    "EMAIL": "divya@example.com",
+    "CITY_NAME": "Kochi",
+    "STATE": "Kerala",
+    "COUNTRY_NAME": "India",
+    "DATE_TIME": "15-Nov-2024 11:45:00",
+    "MESSAGE": "Bulk requirement of 500 LED bulbs 9W. Quote with GST.",
+    "GLUSR_USR_COMPANYNAME": "Nair Electricals",
+    "TOTAL_BUYER_REPLIES": 1
+  }
+]

@@ -1,0 +1,1 @@
+"""Customer/vendor portal stubs."""

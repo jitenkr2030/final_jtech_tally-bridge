@@ -1,0 +1,420 @@
+# Hindi translations for JTech Tally Bridge
+# Copyright (C) 2026 JTech
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: JTech Tally Bridge 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Navigation
+msgid "Home"
+msgstr "मुख्य पृष्ठ"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "Sync"
+msgstr "सिंक"
+
+msgid "Companies"
+msgstr "कंपनियाँ"
+
+msgid "Ledgers"
+msgstr "बही"
+
+msgid "Ledger"
+msgstr "बहीखाता"
+
+msgid "Groups"
+msgstr "समूह"
+
+msgid "Voucher Types"
+msgstr "वाउचर प्रकार"
+
+msgid "Voucher"
+msgstr "वाउचर"
+
+msgid "Vouchers"
+msgstr "वाउचर"
+
+msgid "Stock Items"
+msgstr "स्टॉक मद"
+
+msgid "Stock Groups"
+msgstr "स्टॉक समूह"
+
+msgid "Godown"
+msgstr "गोदाम"
+
+msgid "Cost Centre"
+msgstr "लागत केंद्र"
+
+msgid "Profiles"
+msgstr "प्रोफाइल"
+
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+msgid "Reports"
+msgstr "रिपोर्ट्स"
+
+msgid "Customer"
+msgstr "ग्राहक"
+
+msgid "Vendor"
+msgstr "विक्रेता"
+
+# Voucher types
+msgid "Sales"
+msgstr "बिक्री"
+
+msgid "Purchase"
+msgstr "क्रय"
+
+msgid "Receipt"
+msgstr "रसीद"
+
+msgid "Payment"
+msgstr "भुगतान"
+
+msgid "Journal"
+msgstr "जर्नल"
+
+msgid "Contra"
+msgstr "कॉन्ट्रा"
+
+# Report types
+msgid "Trial Balance"
+msgstr "तलपत्र"
+
+msgid "Profit and Loss"
+msgstr "लाभ-हानि"
+
+msgid "Profit & Loss"
+msgstr "लाभ-हानि"
+
+msgid "Balance Sheet"
+msgstr "तुलना पत्र"
+
+msgid "Day Book"
+msgstr "दैनिक बही"
+
+# Tax & compliance terms
+msgid "GST"
+msgstr "जीएसटी"
+
+msgid "GSTIN"
+msgstr "जीएसटीआईएन"
+
+msgid "HSN"
+msgstr "एचएसएन"
+
+msgid "TDS"
+msgstr "टीडीएस"
+
+msgid "TCS"
+msgstr "टीसीएस"
+
+msgid "ITC"
+msgstr "आईटीसी"
+
+msgid "RCM"
+msgstr "आरसीएम"
+
+msgid "Invoice"
+msgstr "इनवॉइस"
+
+msgid "Bill"
+msgstr "बिल"
+
+msgid "E-Invoice"
+msgstr "ई-इनवॉइस"
+
+msgid "E-Way Bill"
+msgstr "ई-वे बिल"
+
+# Authentication & user actions
+msgid "Login"
+msgstr "लॉगिन"
+
+msgid "Logout"
+msgstr "लॉगआउट"
+
+msgid "Username"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Submit"
+msgstr "जमा करें"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Delete"
+msgstr "हटाएं"
+
+msgid "View"
+msgstr "देखें"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Filter"
+msgstr "फ़िल्टर"
+
+msgid "Export"
+msgstr "निर्यात"
+
+msgid "Import"
+msgstr "आयात"
+
+# Settings & user management
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgid "Users"
+msgstr "उपयोगकर्ता"
+
+msgid "Roles"
+msgstr "भूमिकाएँ"
+
+msgid "Permissions"
+msgstr "अनुमतियाँ"
+
+msgid "Audit Log"
+msgstr "ऑडिट लॉग"
+
+msgid "Edit Log"
+msgstr "संपादन लॉग"
+
+# License & tier
+msgid "License"
+msgstr "लाइसेंस"
+
+msgid "License Info"
+msgstr "लाइसेंस जानकारी"
+
+msgid "Activate License"
+msgstr "लाइसेंस सक्रिय करें"
+
+msgid "Start Trial"
+msgstr "परीक्षण शुरू करें"
+
+msgid "Start Free Trial"
+msgstr "मुफ्त परीक्षण शुरू करें"
+
+msgid "Deactivate License"
+msgstr "लाइसेंस निष्क्रिय करें"
+
+msgid "Tier"
+msgstr "स्तर"
+
+msgid "Free"
+msgstr "निःशुल्क"
+
+msgid "Trial"
+msgstr "परीक्षण"
+
+msgid "Pro"
+msgstr "प्रो"
+
+msgid "Business"
+msgstr "व्यावसायिक"
+
+msgid "Enterprise"
+msgstr "एंटरप्राइज़"
+
+msgid "Features"
+msgstr "विशेषताएँ"
+
+# Notifications & alerts
+msgid "Notifications"
+msgstr "सूचनाएँ"
+
+msgid "Alerts"
+msgstr "अलर्ट"
+
+msgid "Compliance Calendar"
+msgstr "अनुपालन कैलेंडर"
+
+msgid "Backup"
+msgstr "बैकअप"
+
+msgid "Restore"
+msgstr "पुनर्स्थापना"
+
+# Industry verticals
+msgid "Industries"
+msgstr "उद्योग"
+
+msgid "Pharma"
+msgstr "फार्मा"
+
+msgid "Retail"
+msgstr "रिटेल"
+
+msgid "Manufacturing"
+msgstr "उत्पादन"
+
+msgid "Construction"
+msgstr "निर्माण"
+
+msgid "Education"
+msgstr "शिक्षा"
+
+msgid "Healthcare"
+msgstr "स्वास्थ्य सेवा"
+
+msgid "Logistics"
+msgstr "रसद"
+
+msgid "Real Estate"
+msgstr "रियल एस्टेट"
+
+# Integrations
+msgid "Integrations"
+msgstr "एकीकरण"
+
+msgid "E-commerce"
+msgstr "ई-कॉमर्स"
+
+msgid "Banking"
+msgstr "बैंकिंग"
+
+msgid "Payments"
+msgstr "भुगतान"
+
+msgid "Cloud"
+msgstr "क्लाउड"
+
+msgid "Government"
+msgstr "सरकारी"
+
+msgid "Shipping"
+msgstr "शिपिंग"
+
+# AI / advanced features
+msgid "AI"
+msgstr "एआई"
+
+msgid "Chat"
+msgstr "चैट"
+
+msgid "OCR"
+msgstr "ओसीआर"
+
+msgid "Anomaly Detection"
+msgstr "विसंगति पहचान"
+
+msgid "Cash Flow"
+msgstr "नकद प्रवाह"
+
+msgid "Fraud Detection"
+msgstr "धोखाधड़ी पहचान"
+
+# Common status messages
+msgid "Error"
+msgstr "त्रुटि"
+
+msgid "Success"
+msgstr "सफलता"
+
+msgid "Warning"
+msgstr "चेतावनी"
+
+msgid "Info"
+msgstr "जानकारी"
+
+msgid "Loading"
+msgstr "लोड हो रहा है"
+
+msgid "No data found"
+msgstr "कोई डेटा नहीं मिला"
+
+msgid "Are you sure?"
+msgstr "क्या आप निश्चित हैं?"
+
+msgid "Confirm"
+msgstr "पुष्टि करें"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Print"
+msgstr "प्रिंट"
+
+msgid "Download"
+msgstr "डाउनलोड"
+
+msgid "Download Excel"
+msgstr "एक्सेल डाउनलोड करें"
+
+msgid "Upload"
+msgstr "अपलोड"
+
+msgid "Refresh"
+msgstr "ताज़ा करें"
+
+msgid "Add New"
+msgstr "नया जोड़ें"
+
+msgid "Generate"
+msgstr "उत्पन्न करें"
+
+# Quantity / amount / numeric labels
+msgid "Total"
+msgstr "कुल"
+
+msgid "Subtotal"
+msgstr "उपकुल"
+
+msgid "Amount"
+msgstr "राशि"
+
+msgid "Quantity"
+msgstr "मात्रा"
+
+msgid "Rate"
+msgstr "दर"
+
+msgid "Discount"
+msgstr "छूट"
+
+msgid "Tax"
+msgstr "कर"
+
+msgid "Net Amount"
+msgstr "शुद्ध राशि"
+
+# Common metadata fields
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Time"
+msgstr "समय"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Type"
+msgstr "प्रकार"
+
+msgid "Description"
+msgstr "विवरण"
+
+msgid "Notes"
+msgstr "टिप्पणियाँ"

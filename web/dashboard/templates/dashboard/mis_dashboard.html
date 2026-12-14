@@ -1,0 +1,64 @@
+{% extends "dashboard/base.html" %}
+{% block title %}MIS Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>MIS Dashboard — KPIs</h2>
+  {% if report %}
+    {% if report.error %}
+      <p class="error">{{ report.error }}</p>
+    {% else %}
+      <div class="kv"><span class="k">As on</span><span>{{ report.as_on }}</span></div>
+      <h3>KPIs</h3>
+      <table>
+        <thead><tr><th>Metric</th><th style="text-align:right;">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue (MTD)</td><td style="text-align:right;">₹{{ report.kpis.revenue_mtd|floatformat:2 }}</td></tr>
+          <tr><td>Revenue (YTD)</td><td style="text-align:right;">₹{{ report.kpis.revenue_ytd|floatformat:2 }}</td></tr>
+          <tr><td>Expenses (MTD)</td><td style="text-align:right;">₹{{ report.kpis.expenses_mtd|floatformat:2 }}</td></tr>
+          <tr><td>Expenses (YTD)</td><td style="text-align:right;">₹{{ report.kpis.expenses_ytd|floatformat:2 }}</td></tr>
+          <tr><td>Net Profit (MTD)</td><td style="text-align:right;">₹{{ report.kpis.net_profit_mtd|floatformat:2 }}</td></tr>
+          <tr><td>Net Profit (YTD)</td><td style="text-align:right;">₹{{ report.kpis.net_profit_ytd|floatformat:2 }}</td></tr>
+          <tr><td>Debtors Outstanding</td><td style="text-align:right;">₹{{ report.kpis.debtors_outstanding|floatformat:2 }}</td></tr>
+          <tr><td>Creditors Outstanding</td><td style="text-align:right;">₹{{ report.kpis.creditors_outstanding|floatformat:2 }}</td></tr>
+          <tr><td>Cash + Bank Balance</td><td style="text-align:right;">₹{{ report.kpis.cash_bank_balance|floatformat:2 }}</td></tr>
+        </tbody>
+      </table>
+
+      {% if report.top_5_customers %}
+      <h3>Top 5 Customers</h3>
+      <table>
+        <thead><tr><th>Customer</th><th style="text-align:right;">Total Sales</th></tr></thead>
+        <tbody>
+          {% for c in report.top_5_customers %}
+          <tr><td>{{ c.customer }}</td><td style="text-align:right;">₹{{ c.total_sales|floatformat:2 }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+
+      {% if report.top_5_items_sold %}
+      <h3>Top 5 Items Sold</h3>
+      <table>
+        <thead><tr><th>Item</th><th style="text-align:right;">Qty</th><th style="text-align:right;">Value</th></tr></thead>
+        <tbody>
+          {% for i in report.top_5_items_sold %}
+          <tr><td>{{ i.item }}</td><td style="text-align:right;">{{ i.qty }}</td><td style="text-align:right;">₹{{ i.value|floatformat:2 }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+
+      {% if report.alerts %}
+      <h3>Alerts</h3>
+      <ul>
+        {% for a in report.alerts %}
+        <li><strong>[{{ a.level|upper }}]</strong> {{ a.type }}: {{ a.message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    <p class="empty">No company selected. Select a company first.</p>
+  {% endif %}
+</div>
+{% endblock %}

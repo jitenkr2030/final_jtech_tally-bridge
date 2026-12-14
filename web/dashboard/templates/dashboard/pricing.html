@@ -1,0 +1,215 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Pricing - JTech Tally Bridge{% endblock %}
+
+{% block breadcrumbs %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'dashboard:index' %}">Home</a>
+  <span class="separator">/</span>
+  <span class="current">Pricing</span>
+</nav>
+{% endblock %}
+
+{% block content %}
+
+<section class="card" style="text-align: center;">
+  <h1>Simple, transparent pricing</h1>
+  <p class="muted text-lg" style="max-width: 640px; margin: var(--space-3) auto;">
+    From free for solo accountants to enterprise-grade for CA firms managing
+    50+ clients. Every paid plan starts with a 14-day Pro trial — no credit
+    card required.
+  </p>
+  <div class="badges" style="margin-top: var(--space-4);">
+    <span class="badge success">14-day free trial</span>
+    <span class="badge info">Cancel anytime</span>
+    <span class="badge warning">GST invoice provided</span>
+  </div>
+</section>
+
+{# Pricing cards #}
+<section class="pricing-grid" aria-label="Pricing plans">
+  {% for plan in plans %}
+    <div class="pricing-card {% if plan.tier == 'business' %}featured{% endif %}">
+      <div class="pricing-tier">{{ plan.name }}</div>
+      <div class="pricing-price">
+        {% if plan.amount == 0 %}
+          Free
+        {% else %}
+          <span class="currency">?</span>{{ plan.amount|add:"-0"|floatformat:0|stringformat:"s" }}
+          {# amount is in paise — view layer already divides by 100 and provides price_display #}
+        {% endif %}
+        {% if plan.amount != 0 %}<span class="period">/month</span>{% endif %}
+      </div>
+      <div class="pricing-description">{{ plan.tagline }}</div>
+      <ul class="pricing-features">
+        {% for feature in plan.features %}
+          <li>
+            <span class="check" aria-hidden="true">?</span>
+            <span>{{ feature }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="pricing-cta">
+        {% if plan.tier == 'free' %}
+          <a href="{% url 'dashboard:license' %}" class="btn btn-secondary btn-block btn-lg">
+            Start Free
+          </a>
+        {% else %}
+          <a href="{% url 'signup_page' %}?tier={{ plan.tier }}"
+             class="btn {% if plan.tier == 'business' %}btn-primary{% else %}btn-outline{% endif %} btn-block btn-lg">
+            Choose {{ plan.name }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+{# Feature comparison table #}
+<section class="card mt-6">
+  <div class="card-header">
+    <h2>Compare features</h2>
+    <a href="{% url 'dashboard:api_docs' %}" class="btn btn-sm btn-ghost">Full feature list ?</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="text-center">Free</th>
+          <th class="text-center">Pro</th>
+          <th class="text-center">Business</th>
+          <th class="text-center">Enterprise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Companies</td>
+          <td class="text-center">1</td>
+          <td class="text-center">3</td>
+          <td class="text-center">10</td>
+          <td class="text-center">Unlimited</td>
+        </tr>
+        <tr>
+          <td>Users</td>
+          <td class="text-center">1</td>
+          <td class="text-center">1</td>
+          <td class="text-center">5</td>
+          <td class="text-center">Unlimited</td>
+        </tr>
+        <tr>
+          <td>Voucher history</td>
+          <td class="text-center">3 months</td>
+          <td class="text-center" colspan="3">Unlimited</td>
+        </tr>
+        <tr>
+          <td>Trial Balance, P&L, Balance Sheet</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>GSTR-1 / GSTR-3B</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>Tally writeback (CREATE vouchers)</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>Cheque + barcode printing</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>Customer + vendor portals</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>e-Invoice + e-Way bill</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>AI features (anomaly, chat, fraud)</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>Custom plugins + TDL customization</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>SSO (Google + Microsoft)</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>White-label option</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+          <td class="text-center">?</td>
+        </tr>
+        <tr>
+          <td>Support</td>
+          <td class="text-center">Community</td>
+          <td class="text-center">Email</td>
+          <td class="text-center">Priority</td>
+          <td class="text-center">Dedicated</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{# FAQ #}
+<section class="card mt-6">
+  <div class="card-header"><h2>Frequently asked questions</h2></div>
+  <div class="kv"><span class="k">How does the trial work?</span>
+    <span>Sign up for any paid plan and get 14 days of full Pro access. No credit card required. Cancel anytime.</span>
+  </div>
+  <div class="kv"><span class="k">What payment methods?</span>
+    <span>Razorpay supports UPI, credit/debit cards, net banking, and wallets. Auto-recurring monthly.</span>
+  </div>
+  <div class="kv"><span class="k">GST invoice?</span>
+    <span>Yes — every payment generates a GST-compliant invoice emailed to you automatically.</span>
+  </div>
+  <div class="kv"><span class="k">Can I switch tiers?</span>
+    <span>Yes, upgrade or downgrade anytime from the dashboard. Prorated charges apply.</span>
+  </div>
+  <div class="kv"><span class="k">What happens after expiry?</span>
+    <span>A 7-day grace period keeps you running. After that, you revert to Free tier — your data is preserved.</span>
+  </div>
+</section>
+
+{# CTA #}
+<section class="card mt-6" style="text-align: center; background: linear-gradient(135deg, var(--color-primary-soft), var(--bg-elevated));">
+  <h2>Ready to get started?</h2>
+  <p class="muted" style="margin-bottom: var(--space-4);">
+    Pick a plan and have your license in your inbox within minutes.
+  </p>
+  <a href="{% url 'signup_page' %}" class="btn btn-primary btn-lg">Start free trial ?</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{
+  "ShipmentData": [
+    {
+      "Shipment": {
+        "Status": "In Transit",
+        "AWB": "123456789012",
+        "Order": "ORD-2024-001",
+        "Consignee": {
+          "Name": "Rahul Sharma",
+          "City": "Bengaluru",
+          "State": "Karnataka",
+          "PinCode": "560001"
+        },
+        "Consignor": {
+          "Name": "JTech Supplies",
+          "City": "Mumbai",
+          "State": "Maharashtra"
+        },
+        "Scans": [
+          {
+            "ScanDetail": {
+              "Scan": "Pickup Done",
+              "ScanLocation": "Bengaluru Hub",
+              "ScanTime": "2024-11-15T09:30:00+05:30",
+              "ScanInstructions": "Shipment picked up from consignor"
+            }
+          },
+          {
+            "ScanDetail": {
+              "Scan": "In Transit",
+              "ScanLocation": "Bengaluru Sort Center",
+              "ScanTime": "2024-11-15T14:15:00+05:30",
+              "ScanInstructions": "Shipment in transit"
+            }
+          }
+        ],
+        "Scan": [
+          {
+            "ScanLocation": "Bengaluru Hub",
+            "ScanTime": "2024-11-15T09:30:00+05:30",
+            "ScanInstructions": "Pickup Done",
+            "ScanDetail": "Pickup Done"
+          },
+          {
+            "ScanLocation": "Bengaluru Sort Center",
+            "ScanTime": "2024-11-15T14:15:00+05:30",
+            "ScanInstructions": "In Transit",
+            "ScanDetail": "In Transit"
+          }
+        ]
+      }
+    }
+  ]
+}

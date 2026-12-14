@@ -1,0 +1,47 @@
+{
+  "entity": "event",
+  "account_id": "acc_NPqAAA0000001",
+  "event": "payment.captured",
+  "contains": [
+    "payment"
+  ],
+  "payload": {
+    "payment": {
+      "entity": {
+        "id": "pay_NPqXYZ12345678",
+        "entity": "payment",
+        "amount": 49900,
+        "currency": "INR",
+        "status": "captured",
+        "order_id": "order_NPqAAA0000001",
+        "invoice_id": "inv_NPqAAA0000001",
+        "international": false,
+        "method": "card",
+        "amount_refunded": 0,
+        "refund_status": null,
+        "captured": true,
+        "description": "Subscription for JTech Tally Bridge Pro",
+        "card_id": "card_NPqAAA0000001",
+        "bank": null,
+        "wallet": null,
+        "vpa": null,
+        "email": "rohit@example.com",
+        "contact": "+919876543210",
+        "notes": {
+          "tier": "pro",
+          "customer_name": "Rohit Sharma",
+          "customer_email": "rohit@example.com",
+          "customer_phone": "9876543210",
+          "customer_company": "Sharma Traders",
+          "subscription_id": "sub_NPqXXYZ1234567"
+        },
+        "fee": 1183,
+        "tax": 213,
+        "error_code": null,
+        "error_description": null,
+        "created_at": 1731551000
+      }
+    }
+  },
+  "created_at": 1731551000
+}

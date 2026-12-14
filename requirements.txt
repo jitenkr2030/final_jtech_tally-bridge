@@ -1,0 +1,36 @@
+# --- Core bridge ---
+requests>=2.32
+python-dotenv>=1.0
+
+# --- Wave 1: Licensing (RSA signature verification) ---
+cryptography>=42.0
+
+# --- Phase 2.7: Excel export ---
+openpyxl>=3.1
+
+# --- Tier A quick wins: PDF + barcode generation ---
+reportlab>=4.0
+python-barcode>=0.14
+
+# --- Phase 5: Django backend ---
+Django>=5.0,<6.0
+djangorestframework>=3.15
+
+# --- Pre-deployment hardening ---
+djangorestframework-simplejwt>=5.5
+django-ratelimit>=4.1
+drf-spectacular>=0.30
+django-cors-headers>=4.9
+
+# --- OCR bill scanning ---
+pdfplumber>=0.11
+pytesseract>=0.3
+Pillow>=11.0
+PyMuPDF>=1.25
+
+# --- Phase 1.3: Production hardening ---
+gunicorn>=21.0
+whitenoise>=6.6
+
+# --- Optional: advanced scheduler (Phase 5) ---
+APScheduler>=3.10

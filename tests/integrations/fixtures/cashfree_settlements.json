@@ -1,0 +1,35 @@
+{
+  "code": "SETTLEMENTS_FETCHED",
+  "status": "SUCCESS",
+  "message": "Settlements fetched successfully",
+  "settlements": [
+    {
+      "settlement_id": "CF-SET-20241115-001",
+      "amount": 3500.00,
+      "currency": "INR",
+      "settlement_amount": 3500.00,
+      "settled_at": "2024-11-15T18:30:00+05:30",
+      "settlement_date": "2024-11-15",
+      "status": "SETTLED",
+      "utr": "UTR987654321012",
+      "payment_count": 8,
+      "fees": 58.50,
+      "gst_on_fees": 10.53
+    },
+    {
+      "settlement_id": "CF-SET-20241115-002",
+      "amount": 1250.50,
+      "currency": "INR",
+      "settlement_amount": 1250.50,
+      "settled_at": "2024-11-15T18:30:00+05:30",
+      "settlement_date": "2024-11-15",
+      "status": "SETTLED",
+      "utr": "UTR123456789012",
+      "payment_count": 3,
+      "fees": 21.25,
+      "gst_on_fees": 3.83
+    }
+  ],
+  "total_settlements": 2,
+  "total_amount": 4750.50
+}

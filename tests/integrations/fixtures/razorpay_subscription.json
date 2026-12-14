@@ -1,0 +1,33 @@
+{
+  "id": "sub_NPqXXYZ1234567",
+  "entity": "subscription",
+  "plan_id": "plan_NPqAAA0000001",
+  "status": "active",
+  "current_start": 1731551000,
+  "current_end": 1734229400,
+  "ended_at": null,
+  "quantity": 1,
+  "notes": {
+    "tier": "pro",
+    "customer_name": "Rohit Sharma",
+    "customer_email": "rohit@example.com",
+    "customer_phone": "9876543210",
+    "customer_company": "Sharma Traders"
+  },
+  "charge_at": 1734143000,
+  "start_at": 1731551000,
+  "end_at": 1734229400,
+  "auth_attempts": 0,
+  "remaining_count": 11,
+  "paid_count": 1,
+  "customer_id": "cust_NPqBBB0000001",
+  "created_at": 1731551000,
+  "expire_by": 1734229400,
+  "short_url": "https://rzp.io/i/abc123",
+  "has_scheduled_changes": false,
+  "change_attempts": 0,
+  "source": "api",
+  "payment_method": "card",
+  "offer_id": null,
+  "billing_frequency": "monthly"
+}

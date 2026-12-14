@@ -1,0 +1,314 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Dashboard - JTech Tally Bridge{% endblock %}
+
+{% block breadcrumbs %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <span class="current">Dashboard</span>
+</nav>
+{% endblock %}
+
+{% block content %}
+
+{# ========================================================================= #}
+{# KPI Stat cards                                                            #}
+{# ========================================================================= #}
+<section class="stat-grid" aria-label="Key performance indicators">
+  <div class="stat-card">
+    <div class="stat-icon icon-blue" aria-hidden="true">?</div>
+    <div class="stat-body">
+      <div class="stat-label">Total Companies</div>
+      <div class="stat-value">{{ stats.total_companies }}</div>
+      {% if stats.companies_trend %}
+        <div class="stat-trend {% if stats.companies_trend_up %}up{% else %}down{% endif %}">
+          {% if stats.companies_trend_up %}?{% else %}?{% endif %}
+          {{ stats.companies_trend }}% this month
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-green" aria-hidden="true">?</div>
+    <div class="stat-body">
+      <div class="stat-label">Total Vouchers</div>
+      <div class="stat-value">{{ stats.total_vouchers|default:"0" }}</div>
+      {% if stats.last_voucher_date %}
+        <div class="stat-trend">Last entry: {{ stats.last_voucher_date }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-amber" aria-hidden="true">?</div>
+    <div class="stat-body">
+      <div class="stat-label">Last Sync</div>
+      <div class="stat-value">{{ stats.last_sync_relative|default:"Never" }}</div>
+      {% if stats.last_sync_at %}
+        <div class="stat-trend {% if stats.fresh %}up{% else %}down{% endif %}">
+          {% if stats.fresh %}Fresh{% else %}Stale{% endif %} &middot;
+          {{ stats.last_sync_at }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon icon-purple" aria-hidden="true">?</div>
+    <div class="stat-body">
+      <div class="stat-label">License Tier</div>
+      <div class="stat-value">{{ stats.tier|upper }}</div>
+      {% if stats.tier == 'free' %}
+        <div class="stat-trend">
+          <a href="{% url 'pricing_page' %}">Upgrade &rarr;</a>
+        </div>
+      {% elif stats.days_until_expiry is not None %}
+        <div class="stat-trend {% if stats.days_until_expiry > 30 %}up{% else %}down{% endif %}">
+          {{ stats.days_until_expiry }} days left
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# ========================================================================= #}
+{# Two-column layout: activity + side widgets                                #}
+{# ========================================================================= #}
+<div class="grid grid-cols-3" style="gap: var(--space-4);">
+
+  {# ---- Left: Activity feed (2/3 width) ---- #}
+  <div class="card" style="grid-column: span 2;">
+    <div class="card-header">
+      <h3>Recent Activity</h3>
+      <a href="{% url 'dashboard:sync_dashboard' %}" class="btn btn-sm btn-ghost">View all ?</a>
+    </div>
+
+    {% if activity %}
+      <div class="activity-feed">
+        {% for item in activity %}
+          <div class="activity-item">
+            <span class="activity-dot {{ item.severity|default:'info' }}" aria-hidden="true"></span>
+            <div class="activity-body">
+              <div class="activity-title">{{ item.title }}</div>
+              <div class="activity-meta">
+                {{ item.timestamp }}
+                {% if item.records %}&middot; {{ item.records }} records{% endif %}
+                {% if item.triggered_by %}&middot; via {{ item.triggered_by }}{% endif %}
+              </div>
+            </div>
+            {% if item.status %}
+              <span class="badge {% if item.status == 'completed' %}success{% elif item.status == 'failed' %}danger{% else %}info{% endif %}">
+                {{ item.status }}
+              </span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">?</div>
+        <div class="empty-title">No activity yet</div>
+        <div class="empty-description">Run your first sync to see activity here.</div>
+        <form method="post" action="{% url 'dashboard:sync' %}">
+          {% csrf_token %}
+          <button class="btn btn-primary" type="submit">Sync from Tally</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+
+  {# ---- Right column: Quick actions + Compliance calendar ---- #}
+  <div class="flex flex-col gap-4">
+
+    {# Quick actions #}
+    <div class="card">
+      <div class="card-header"><h3>Quick Actions</h3></div>
+      <div class="quick-actions">
+        <form method="post" action="{% url 'dashboard:sync' %}" class="quick-action">
+          {% csrf_token %}
+          <button type="submit" class="w-full text-left">
+            <span class="icon" aria-hidden="true">?</span>
+            <span class="label">Sync Now</span>
+          </button>
+        </form>
+        <a href="{% url 'dashboard:vouchers' %}" class="quick-action">
+          <span class="icon" aria-hidden="true">?</span>
+          <span class="label">New Voucher</span>
+        </a>
+        <a href="{% url 'dashboard:reports' %}" class="quick-action">
+          <span class="icon" aria-hidden="true">?</span>
+          <span class="label">Reports</span>
+        </a>
+        <a href="{% url 'pricing_page' %}" class="quick-action">
+          <span class="icon" aria-hidden="true">?</span>
+          <span class="label">Upgrade</span>
+        </a>
+      </div>
+    </div>
+
+    {# Compliance calendar #}
+    <div class="card">
+      <div class="card-header">
+        <h3>Compliance Calendar</h3>
+        <a href="{% url 'dashboard:reports' %}?type=gstr1" class="btn btn-sm btn-ghost">All ?</a>
+      </div>
+      {% if compliance_items %}
+        <div class="activity-feed">
+          {% for item in compliance_items %}
+            <div class="activity-item">
+              <span class="activity-dot
+                {% if item.urgency == 'overdue' %}danger
+                 {% elif item.urgency == 'critical' %}warning
+                 {% else %}info{% endif %}" aria-hidden="true"></span>
+              <div class="activity-body">
+                <div class="activity-title">{{ item.label }}</div>
+                <div class="activity-meta">
+                  Due {{ item.due_date }}
+                  {% if item.days_until_due is not None %}
+                    &middot; in {{ item.days_until_due }} days
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state" style="padding: var(--space-6) 0;">
+          <div class="empty-icon" aria-hidden="true">?</div>
+          <div class="empty-title">All clear</div>
+          <div class="empty-description">No compliance due dates in the next 90 days.</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{# ========================================================================= #}
+{# Data freshness indicators                                                #}
+{# ========================================================================= #}
+{% if freshness %}
+<section class="card mt-4">
+  <div class="card-header">
+    <h3>Data Freshness</h3>
+    <span class="badge {% if freshness.is_fresh %}success{% else %}warning{% endif %}">
+      {% if freshness.is_fresh %}Fresh{% else %}Stale{% endif %}
+    </span>
+  </div>
+  <div class="kv">
+    <span class="k">Last master sync</span>
+    <span>{{ freshness.last_master_sync_at|default:"Never" }}</span>
+  </div>
+  <div class="kv">
+    <span class="k">Last voucher sync</span>
+    <span>{{ freshness.last_voucher_sync_at|default:"Never" }}</span>
+  </div>
+  {% if freshness.summary %}
+    <div class="kv">
+      <span class="k">Total sync runs</span>
+      <span>{{ freshness.summary.total_runs|default:0 }}</span>
+    </div>
+    <div class="kv">
+      <span class="k">Records read</span>
+      <span>{{ freshness.summary.total_records_read|default:0 }}</span>
+    </div>
+  {% endif %}
+  <div class="card-footer">
+    <a href="{% url 'dashboard:sync_dashboard' %}" class="btn btn-sm btn-secondary">View sync history</a>
+    <form method="post" action="{% url 'dashboard:sync_masters' %}">
+      {% csrf_token %}
+      <button class="btn btn-sm btn-primary" type="submit">Sync masters now</button>
+    </form>
+  </div>
+</section>
+{% endif %}
+
+{# ========================================================================= #}
+{# Companies table                                                          #}
+{# ========================================================================= #}
+<section class="card" id="companies">
+  <div class="card-header">
+    <h2>Companies</h2>
+    <form method="post" action="{% url 'dashboard:sync' %}">
+      {% csrf_token %}
+      <button class="btn btn-sm btn-primary" type="submit">Discover from Tally</button>
+    </form>
+  </div>
+
+  {% if companies %}
+    <div class="table-wrap">
+      <table class="table-striped">
+        <thead>
+          <tr>
+            <th class="sortable">ID</th>
+            <th class="sortable">Name</th>
+            <th>Books from</th>
+            <th>Last seen</th>
+            <th class="text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in companies %}
+            <tr>
+              <td>{{ c.id }}</td>
+              <td>{{ c.name }}</td>
+              <td class="muted">{{ c.books_from|default:"-" }}</td>
+              <td class="muted">{{ c.last_seen_at|default:"-" }}</td>
+              <td class="text-right">
+                {% if company and company.id == c.id %}
+                  <span class="badge active">Selected</span>
+                {% else %}
+                  <a class="btn btn-sm btn-secondary"
+                     href="{% url 'dashboard:select' c.id %}">Select</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon" aria-hidden="true">?</div>
+      <div class="empty-title">No companies discovered yet</div>
+      <div class="empty-description">Click "Discover from Tally" to scan your TallyPrime instance.</div>
+    </div>
+  {% endif %}
+</section>
+
+{# ========================================================================= #}
+{# Connection profiles                                                      #}
+{# ========================================================================= #}
+<section class="card">
+  <div class="card-header">
+    <h2>Connection Profiles</h2>
+    <a class="btn btn-sm btn-secondary" href="{% url 'dashboard:profiles' %}">Manage</a>
+  </div>
+  {% if profiles %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Host</th><th>Port</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for p in profiles %}
+            <tr>
+              <td>{{ p.name }}</td>
+              <td>{{ p.host }}</td>
+              <td>{{ p.port }}</td>
+              <td>
+                {% if p.active %}
+                  <span class="badge success">Active</span>
+                {% else %}
+                  <span class="badge">Inactive</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="muted">No additional profiles configured. Default profile comes from <code>.env</code>.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

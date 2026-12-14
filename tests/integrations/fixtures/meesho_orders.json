@@ -1,0 +1,51 @@
+{
+  "status": "SUCCESS",
+  "code": 200,
+  "data": {
+    "orders": [
+      {
+        "order_id": "MS7700554412",
+        "order_date": "2024-11-15",
+        "customer_name": "Ananya Iyer",
+        "total_amount": 850.00,
+        "payment_status": "PAID",
+        "products": [
+          {
+            "sku": "BANGLE-SET-01",
+            "name": "Designer Bangle Set",
+            "quantity": 1,
+            "supplier_price": 850.00
+          }
+        ],
+        "shipping_address": {
+          "city": "Mumbai",
+          "state": "Maharashtra",
+          "pincode": "400001"
+        }
+      },
+      {
+        "order_id": "MS7700554413",
+        "order_date": "2024-11-15",
+        "customer_name": "Karthik Reddy",
+        "total_amount": 1299.00,
+        "payment_status": "PAID",
+        "products": [
+          {
+            "sku": "KURTA-COTTON-L",
+            "name": "Cotton Kurta Large",
+            "quantity": 1,
+            "supplier_price": 1299.00
+          }
+        ],
+        "shipping_address": {
+          "city": "Hyderabad",
+          "state": "Telangana",
+          "pincode": "500001"
+        }
+      }
+    ],
+    "total_count": 2,
+    "page": 1,
+    "limit": 100
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Status": "In Transit",
+  "AWB": "70543210987",
+  "CurrentLocation": "Mumbai Hub",
+  "ExpectedDeliveryDate": "2024-11-18",
+  "Origin": "Mumbai",
+  "Destination": "Bengaluru",
+  "PickupDate": "2024-11-15",
+  "TrackDetails": [
+    {
+      "Date": "2024-11-15",
+      "Time": "10:30:00",
+      "Location": "Mumbai Hub",
+      "Status": "Pickup Done",
+      "Instructions": "Shipment picked up"
+    },
+    {
+      "Date": "2024-11-15",
+      "Time": "16:45:00",
+      "Location": "Mumbai Sorting Center",
+      "Status": "In Transit",
+      "Instructions": "Shipment in transit to destination"
+    }
+  ],
+  "ServiceType": "Domestic Priority",
+  "ProductType": "D"
+}

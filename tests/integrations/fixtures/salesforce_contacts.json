@@ -1,0 +1,44 @@
+{
+  "totalSize": 2,
+  "done": true,
+  "records": [
+    {
+      "attributes": {
+        "type": "Contact",
+        "url": "/services/data/v57.0/sobjects/Contact/003Dn00000ABCDEFG"
+      },
+      "Id": "003Dn00000ABCDEFG",
+      "Name": "Vikram Desai",
+      "Email": "vikram@example.com",
+      "Phone": "+919876543210",
+      "MailingCity": "Bengaluru",
+      "MailingState": "Karnataka",
+      "Account": {
+        "attributes": {
+          "type": "Account",
+          "url": "/services/data/v57.0/sobjects/Account/001Dn00000FGHIJK"
+        },
+        "Name": "Desai Distributors"
+      }
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "url": "/services/data/v57.0/sobjects/Contact/003Dn00000ABCDEFH"
+      },
+      "Id": "003Dn00000ABCDEFH",
+      "Name": "Pooja Bhatt",
+      "Email": "pooja@example.com",
+      "Phone": "+919876511234",
+      "MailingCity": "Ahmedabad",
+      "MailingState": "Gujarat",
+      "Account": {
+        "attributes": {
+          "type": "Account",
+          "url": "/services/data/v57.0/sobjects/Account/001Dn00000FGHIJL"
+        },
+        "Name": "Bhatt Retail"
+      }
+    }
+  ]
+}

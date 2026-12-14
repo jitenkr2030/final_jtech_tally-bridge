@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "id": "556789000000123456",
+      "Full_Name": "Arjun Krishnan",
+      "First_Name": "Arjun",
+      "Last_Name": "Krishnan",
+      "Email": "arjun@example.com",
+      "Phone": "+919876543210",
+      "Account_Name": {
+        "name": "Krishnan Traders"
+      },
+      "Mailing_City": "Chennai",
+      "Mailing_State": "Tamil Nadu",
+      "GST_No": "33ABCDE1234F1Z5",
+      "Created_Time": "2024-11-15T10:00:00+05:30"
+    },
+    {
+      "id": "556789000000123457",
+      "Full_Name": "Meera Kapoor",
+      "First_Name": "Meera",
+      "Last_Name": "Kapoor",
+      "Email": "meera@example.com",
+      "Phone": "+919876511234",
+      "Account_Name": {
+        "name": "Kapoor Enterprises"
+      },
+      "Mailing_City": "Lucknow",
+      "Mailing_State": "Uttar Pradesh",
+      "GST_No": "09LMNOP6789G1Z2",
+      "Created_Time": "2024-11-15T11:15:00+05:30"
+    }
+  ],
+  "info": {
+    "per_page": 200,
+    "count": 2,
+    "page": 1,
+    "more_records": false
+  }
+}

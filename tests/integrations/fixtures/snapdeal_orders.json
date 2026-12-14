@@ -1,0 +1,52 @@
+{
+  "code": 200,
+  "status": "SUCCESS",
+  "orders": [
+    {
+      "orderId": "SD998877665",
+      "code": "SD998877665",
+      "createdOn": "2024-11-15T09:15:00+05:30",
+      "totalPrice": 1999.00,
+      "status": "CONFIRMED",
+      "orderItems": [
+        {
+          "skuCode": "WALLET-LEATHER-BRN",
+          "title": "Leather Wallet Brown",
+          "quantity": 1,
+          "sellingPrice": 1999.00
+        }
+      ],
+      "deliveryAddress": {
+        "name": "Sanjay Gupta",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "pincode": "411001"
+      },
+      "paymentMode": "PREPAID"
+    },
+    {
+      "orderId": "SD998877666",
+      "code": "SD998877666",
+      "createdOn": "2024-11-15T13:20:00+05:30",
+      "totalPrice": 3499.00,
+      "status": "CONFIRMED",
+      "orderItems": [
+        {
+          "skuCode": "BAG-BACKPACK-01",
+          "title": "Laptop Backpack",
+          "quantity": 1,
+          "sellingPrice": 3499.00
+        }
+      ],
+      "deliveryAddress": {
+        "name": "Neha Singh",
+        "city": "Jaipur",
+        "state": "Rajasthan",
+        "pincode": "302001"
+      },
+      "paymentMode": "COD"
+    }
+  ],
+  "totalPages": 1,
+  "currentPage": 1
+}

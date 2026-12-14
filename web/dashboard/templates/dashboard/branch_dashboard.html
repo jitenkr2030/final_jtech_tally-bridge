@@ -1,0 +1,44 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Branch Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Branch Performance Dashboard</h2>
+  <form method="get">
+    <div class="form-row">
+      <label>From</label><input type="date" name="from" value="{{ from }}">
+      <label>To</label><input type="date" name="to" value="{{ to }}">
+      <button class="btn" type="submit">Generate</button>
+    </div>
+  </form>
+</div>
+{% if report %}
+{% if report.error %}
+<div class="card"><p class="error">{{ report.error }}</p></div>
+{% else %}
+<div class="card">
+  <h3>Highlights</h3>
+  <div class="kv"><span class="k">Best revenue</span><span>{{ report.highlights.best_revenue_branch }} (₹{{ report.highlights.best_revenue_value|floatformat:2 }})</span></div>
+  <div class="kv"><span class="k">Worst revenue</span><span>{{ report.highlights.worst_revenue_branch }} (₹{{ report.highlights.worst_revenue_value|floatformat:2 }})</span></div>
+  <div class="kv"><span class="k">Best margin</span><span>{{ report.highlights.best_margin_branch }} ({{ report.highlights.best_margin_pct }}%)</span></div>
+  <div class="kv"><span class="k">Best profit</span><span>{{ report.highlights.best_profit_branch }} (₹{{ report.highlights.best_profit_value|floatformat:2 }})</span></div>
+</div>
+<div class="card">
+  <h3>Branch Comparison</h3>
+  <table>
+    <thead><tr><th>Branch</th><th style="text-align:right;">Income</th><th style="text-align:right;">Expenses</th><th style="text-align:right;">Net Profit</th><th style="text-align:right;">Margin %</th></tr></thead>
+    <tbody>
+      {% for b in report.branches %}
+      <tr>
+        <td>{{ b.branch }}</td>
+        <td style="text-align:right;">₹{{ b.income|floatformat:2 }}</td>
+        <td style="text-align:right;">₹{{ b.expenses|floatformat:2 }}</td>
+        <td style="text-align:right;">₹{{ b.net_profit|floatformat:2 }}</td>
+        <td style="text-align:right;">{{ b.margin_pct }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

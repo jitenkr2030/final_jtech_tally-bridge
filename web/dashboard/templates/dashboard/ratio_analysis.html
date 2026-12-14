@@ -1,0 +1,56 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Ratio Analysis{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Financial Ratio Analysis</h2>
+  {% if report %}
+    {% if report.error %}
+      <p class="error">{{ report.error }}</p>
+    {% else %}
+      <div class="kv"><span class="k">As on</span><span>{{ report.as_on }}</span></div>
+      <div class="kv"><span class="k">Period</span><span>{{ report.period_from }} to {{ report.period_to }}</span></div>
+
+      <h3>Liquidity Ratios</h3>
+      <table>
+        <thead><tr><th>Ratio</th><th style="text-align:right;">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Current Ratio</td><td style="text-align:right;">{{ report.liquidity_ratios.current_ratio|default:"-" }}</td></tr>
+          <tr><td>Quick Ratio</td><td style="text-align:right;">{{ report.liquidity_ratios.quick_ratio|default:"-" }}</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">{{ report.liquidity_ratios.interpretation }}</p>
+
+      <h3>Leverage Ratios</h3>
+      <table>
+        <thead><tr><th>Ratio</th><th style="text-align:right;">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Debt-Equity</td><td style="text-align:right;">{{ report.leverage_ratios.debt_equity|default:"-" }}</td></tr>
+          <tr><td>Debt Ratio</td><td style="text-align:right;">{{ report.leverage_ratios.debt_ratio|default:"-" }}</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Profitability Ratios</h3>
+      <table>
+        <thead><tr><th>Ratio</th><th style="text-align:right;">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Gross Margin</td><td style="text-align:right;">{{ report.profitability_ratios.gross_margin_pct|default:"-" }}%</td></tr>
+          <tr><td>Net Margin</td><td style="text-align:right;">{{ report.profitability_ratios.net_margin_pct|default:"-" }}%</td></tr>
+          <tr><td>Return on Equity</td><td style="text-align:right;">{{ report.profitability_ratios.return_on_equity_pct|default:"-" }}%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Activity Ratios</h3>
+      <table>
+        <thead><tr><th>Ratio</th><th style="text-align:right;">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Inventory Turnover</td><td style="text-align:right;">{{ report.activity_ratios.inventory_turnover|default:"-" }}x</td></tr>
+          <tr><td>Debtor Days</td><td style="text-align:right;">{{ report.activity_ratios.debtor_days|default:"-" }} days</td></tr>
+          <tr><td>Creditor Days</td><td style="text-align:right;">{{ report.activity_ratios.creditor_days|default:"-" }} days</td></tr>
+        </tbody>
+      </table>
+    {% endif %}
+  {% else %}
+    <p class="empty">No company selected.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{
+  "status": "success",
+  "leads": [
+    {
+      "id": "TI554433221",
+      "buyer_name": "Amit Patel",
+      "requirement": "Stainless Steel Sheets (304 grade)",
+      "email": "amit.patel@example.com",
+      "phone": "9876543210",
+      "city": "Surat",
+      "country": "India",
+      "inquiry_date": "2024-11-15",
+      "category": "Industrial Raw Materials",
+      "quantity": "500 kg"
+    },
+    {
+      "id": "TI554433222",
+      "buyer_name": "Sunita Joshi",
+      "requirement": "Office Chairs Ergonomic (50 pcs)",
+      "email": "sunita@example.com",
+      "phone": "9876512345",
+      "city": "Indore",
+      "country": "India",
+      "inquiry_date": "2024-11-15",
+      "category": "Office Furniture",
+      "quantity": "50 pieces"
+    }
+  ],
+  "total": 2,
+  "page": 1
+}

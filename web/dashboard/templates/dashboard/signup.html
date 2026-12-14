@@ -1,0 +1,159 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Sign Up - JTech Tally Bridge{% endblock %}
+
+{% block breadcrumbs %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'dashboard:index' %}">Home</a>
+  <span class="separator">/</span>
+  <a href="{% url 'pricing_page' %}">Pricing</a>
+  <span class="separator">/</span>
+  <span class="current">Sign Up</span>
+</nav>
+{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 640px; margin: 0 auto;">
+
+  <section class="card">
+    <div class="card-header">
+      <h1>Start your free trial</h1>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">
+        <span class="alert-icon" aria-hidden="true">?</span>
+        <div class="alert-body">
+          <div class="alert-title">Sign up failed</div>
+          <div>{{ error }}</div>
+        </div>
+      </div>
+    {% endif %}
+
+    <p class="muted mb-4">
+      Fill in your details and we'll issue a 14-day trial license immediately.
+      You'll then be redirected to Razorpay to complete payment — your full
+      365-day license will be emailed after the first successful payment.
+    </p>
+
+    <form method="post"
+          action="{% url 'signup_page' %}"
+          id="signup-form"
+          novalidate>
+      {% csrf_token %}
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="id_name">Full name <span class="text-danger">*</span></label>
+          <input type="text"
+                 id="id_name"
+                 name="name"
+                 required
+                 minlength="2"
+                 maxlength="100"
+                 value="{{ form_data.name|default:'' }}"
+                 placeholder="e.g. Rajesh Kumar"
+                 autocomplete="name">
+          <span class="form-hint">As it should appear on the license.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="id_email">Email <span class="text-danger">*</span></label>
+          <input type="email"
+                 id="id_email"
+                 name="email"
+                 required
+                 value="{{ form_data.email|default:'' }}"
+                 placeholder="you@company.com"
+                 autocomplete="email">
+          <span class="form-hint">License file will be delivered here.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="id_phone">Phone <span class="text-danger">*</span></label>
+          <input type="tel"
+                 id="id_phone"
+                 name="phone"
+                 required
+                 pattern="[6-9][0-9]{9}"
+                 value="{{ form_data.phone|default:'' }}"
+                 placeholder="9876543210"
+                 autocomplete="tel">
+          <span class="form-hint">10-digit Indian mobile.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="id_company">Company / CA firm</label>
+          <input type="text"
+                 id="id_company"
+                 name="company"
+                 maxlength="200"
+                 value="{{ form_data.company|default:'' }}"
+                 placeholder="Optional"
+                 autocomplete="organization">
+        </div>
+
+        <div class="form-group">
+          <label>Choose a plan <span class="text-danger">*</span></label>
+          <div class="grid grid-cols-3 gap-2">
+            {% for tier_key, plan in plan_choices.items %}
+              <label class="quick-action {% if form_data.tier == tier_key or (not form_data.tier and tier_key == 'pro') %}"
+                     style="cursor: pointer;
+                            {% if form_data.tier == tier_key or (not form_data.tier and tier_key == 'pro') %}background: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary);{% endif %}">
+                <input type="radio"
+                       name="tier"
+                       value="{{ tier_key }}"
+                       {% if form_data.tier == tier_key or (not form_data.tier and tier_key == 'pro') %}checked{% endif %}
+                       style="display: none;">
+                <span class="label">{{ plan.name }}</span>
+                <span class="text-xs muted">
+                  {% if plan.amount == 0 %}Free
+                  {% else %}?{{ plan.amount|floatformat:0 }}/mo{% endif %}
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox">
+            <input type="checkbox" name="agree_terms" required>
+            <span>I agree to the <a href="#" class="text-primary">Terms of Service</a>
+              and <a href="#" class="text-primary">Privacy Policy</a>.</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <a href="{% url 'pricing_page' %}" class="btn btn-secondary">Back</a>
+        <button type="submit" class="btn btn-primary btn-lg">
+          <span class="spinner spinner-sm" style="display: none;" id="signup-spinner"></span>
+          Continue to payment ?
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <p class="text-center muted text-sm mt-4">
+    By signing up you'll receive a 14-day trial license (Pro features).
+    Your card will not be charged until you complete payment on Razorpay.
+  </p>
+</div>
+
+<script>
+  // Simple UX: show spinner on submit
+  (function() {
+    var form = document.getElementById('signup-form');
+    if (!form) return;
+    form.addEventListener('submit', function() {
+      var spinner = document.getElementById('signup-spinner');
+      if (spinner) spinner.style.display = 'inline-block';
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+      }
+    });
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Batch Tracking{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Batch & Expiry Tracking</h2>
+  {% if report %}
+    {% if report.error %}
+      <p class="error">{{ report.error }}</p>
+    {% else %}
+      <div class="kv"><span class="k">As on</span><span>{{ report.as_on }}</span></div>
+      <div class="kv"><span class="k">Total batches</span><span>{{ report.summary.total_batches }}</span></div>
+      <div class="kv"><span class="k">Expiring (30d)</span><span>{{ report.summary.expiring_within_30_days }}</span></div>
+      <div class="kv"><span class="k">Already expired</span><span>{{ report.summary.already_expired }}</span></div>
+
+      {% if alerts %}
+      <h3>Expiring Soon</h3>
+      <table>
+        <thead><tr><th>Item</th><th>Batch</th><th>Expiry</th><th>Days Left</th><th>Qty</th><th>Urgency</th></tr></thead>
+        <tbody>
+          {% for b in alerts %}
+          <tr>
+            <td>{{ b.stock_item }}</td>
+            <td>{{ b.batch_number }}</td>
+            <td>{{ b.expiry_date }}</td>
+            <td>{{ b.days_until_expiry }}</td>
+            <td>{{ b.qty }}</td>
+            <td>
+              {% if b.urgency == 'critical' %}
+                <span class="badge" style="background:#ffebe9;color:#cf222e;">{{ b.urgency }}</span>
+              {% elif b.urgency == 'warning' %}
+                <span class="badge" style="background:#fff3cd;color:#856404;">{{ b.urgency }}</span>
+              {% else %}
+                <span class="badge active">{{ b.urgency }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+
+      {% if expired %}
+      <h3>Already Expired (still in stock)</h3>
+      <table>
+        <thead><tr><th>Item</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>MRP</th></tr></thead>
+        <tbody>
+          {% for b in expired %}
+          <tr><td>{{ b.stock_item }}</td><td>{{ b.batch_number }}</td><td>{{ b.expiry_date }}</td><td>{{ b.qty }}</td><td>₹{{ b.mrp|default:"-" }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    <p class="empty">No company selected.</p>
+  {% endif %}
+</div>
+{% endblock %}

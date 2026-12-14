@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Audit Log{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Audit Log</h2>
+  <form method="get">
+    <div class="form-row">
+      <label>Action</label><input type="text" name="action" value="{{ action }}" placeholder="sync.triggered">
+      <label>Entity</label><input type="text" name="entity_type" value="{{ entity_type }}">
+      <label>User</label><input type="text" name="user" value="{{ user }}">
+      <button class="btn" type="submit">Filter</button>
+    </div>
+  </form>
+</div>
+<div class="card">
+  <h3>Recent Audit Entries</h3>
+  {% if entries %}
+  <table>
+    <thead><tr><th>Timestamp</th><th>Action</th><th>Entity</th><th>User</th></tr></thead>
+    <tbody>
+      {% for e in entries %}
+      <tr>
+        <td>{{ e.timestamp }}</td>
+        <td>{{ e.action }}</td>
+        <td>{{ e.entity_type|default:"-" }}/{{ e.entity_id|default:"-" }}</td>
+        <td>{{ e.user|default:"-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="empty">No audit log entries.</p>
+  {% endif %}
+</div>
+{% endblock %}

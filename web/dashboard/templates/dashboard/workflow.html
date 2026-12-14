@@ -1,0 +1,45 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Voucher Workflow{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Voucher Approval Workflow</h2>
+  {% if summary %}
+    {% if summary.error %}
+      <p class="error">{{ summary.error }}</p>
+    {% else %}
+      <h3>Status Summary</h3>
+      <table>
+        <thead><tr><th>Status</th><th>Count</th><th style="text-align:right;">Total Value</th></tr></thead>
+        <tbody>
+          {% for status, info in summary.by_status.items %}
+          <tr><td>{{ status }}</td><td>{{ info.count }}</td><td style="text-align:right;">₹{{ info.total_value|floatformat:2 }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  {% endif %}
+</div>
+<div class="card">
+  <h3>Pending Approvals ({{ pending|length }})</h3>
+  {% if pending %}
+  <table>
+    <thead><tr><th>ID</th><th>Type</th><th>Voucher #</th><th>Date</th><th>Party</th><th style="text-align:right;">Amount</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for v in pending %}
+      <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.voucher_type }}</td>
+        <td>{{ v.voucher_number }}</td>
+        <td>{{ v.voucher_date }}</td>
+        <td>{{ v.party }}</td>
+        <td style="text-align:right;">₹{{ v.amount|floatformat:2 }}</td>
+        <td><a class="btn secondary" href="/api/admin/voucher-workflow/">Manage</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="empty">No vouchers pending approval.</p>
+  {% endif %}
+</div>
+{% endblock %}
