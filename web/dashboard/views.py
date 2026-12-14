@@ -365,9 +365,20 @@ def sync_view(request):
 
     from services.sync_service import get_data_freshness, get_sync_history
     company = get_selected_company()
-    runs = get_sync_history(limit=50)
-    freshness = get_data_freshness()
-    # Company dict from DB has last_master_sync_at / last_voucher_sync_at
+    if not company:
+        # No company selected yet — show empty state instead of crashing
+        return render(request, "dashboard/sync.html", {
+            "company": None,
+            "runs": [],
+            "freshness": None,
+            "warning": "No company selected. Use python main.py sync-companies && python main.py select-company 1 to get started.",
+        })
+    try:
+        runs = get_sync_history(limit=50)
+        freshness = get_data_freshness()
+    except Exception as exc:
+        runs = []
+        freshness = None
     return render(request, "dashboard/sync.html", {
         "company": company,
         "runs": runs,
@@ -904,4 +915,153 @@ def payment_failed_page(request):
     error = request.GET.get("error_description") or request.GET.get("error")
     return render(request, "dashboard/payment_failed.html", {
         "error_detail": {"message": error} if error else None,
+    })
+
+
+# ============================================================================
+# Authentication: Register + Password Reset
+# ============================================================================
+
+from django.contrib.auth import authenticate, login as django_login
+from django.contrib.auth.models import User
+from django.contrib.auth.tokens import default_token_generator
+from django.contrib.sites.shortcuts import get_current_site
+from django.core.mail import send_mail
+from django.template.loader import render_to_string
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from django.conf import settings
+
+
+def register_view(request):
+    """User registration (self-service signup)."""
+    if request.user.is_authenticated:
+        return redirect("/")
+
+    if request.method == "POST":
+        username = request.POST.get("username", "").strip()
+        email = request.POST.get("email", "").strip()
+        password1 = request.POST.get("password1", "")
+        password2 = request.POST.get("password2", "")
+        first_name = request.POST.get("first_name", "").strip()
+        last_name = request.POST.get("last_name", "").strip()
+
+        errors = []
+        if not username:
+            errors.append("Username is required")
+        elif len(username) < 3:
+            errors.append("Username must be at least 3 characters")
+        elif User.objects.filter(username=username).exists():
+            errors.append("Username already taken")
+
+        if not email:
+            errors.append("Email is required")
+        elif User.objects.filter(email=email).exists():
+            errors.append("Email already registered")
+
+        if not password1:
+            errors.append("Password is required")
+        elif len(password1) < 8:
+            errors.append("Password must be at least 8 characters")
+        elif password1 != password2:
+            errors.append("Passwords do not match")
+
+        if not errors:
+            try:
+                user = User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password1,
+                    first_name=first_name or "",
+                    last_name=last_name or "",
+                )
+                django_login(request, user)
+                messages.success(request, "Account created successfully! Welcome.")
+                return redirect("/")
+            except Exception as exc:
+                errors.append(f"Registration failed: {exc}")
+
+        return render(request, "dashboard/register.html", {
+            "errors": errors,
+            "form_data": {
+                "username": username, "email": email,
+                "first_name": first_name, "last_name": last_name,
+            },
+        })
+
+    return render(request, "dashboard/register.html", {"errors": [], "form_data": {}})
+
+
+def password_reset_request(request):
+    """Step 1: User enters email → send reset link."""
+    if request.method == "POST":
+        email = request.POST.get("email", "").strip()
+        try:
+            user = User.objects.get(email=email)
+        except User.DoesNotExist:
+            # Don't reveal whether email exists — show success anyway
+            return render(request, "dashboard/password_reset_done.html")
+
+        # Generate reset token + uid
+        token = default_token_generator.make_token(user)
+        uid = urlsafe_base64_encode(force_bytes(user.pk))
+        current_site = get_current_site(request)
+        protocol = "https" if request.is_secure() else "http"
+
+        reset_url = f"{protocol}://{current_site.domain}/password-reset-confirm/{uid}/{token}/"
+
+        # Send email
+        try:
+            send_mail(
+                subject="JTech Tally Bridge — Password Reset",
+                message=render_to_string("dashboard/password_reset_email.txt", {
+                    "user": user,
+                    "reset_url": reset_url,
+                    "site_name": current_site.name,
+                }),
+                from_email=getattr(settings, "DEFAULT_FROM_EMAIL", "noreply@jtech-tally-bridge.com"),
+                recipient_list=[email],
+                fail_silently=True,
+            )
+        except Exception:
+            pass  # Email sending may fail in dev; still show success page
+
+        return render(request, "dashboard/password_reset_done.html")
+
+    return render(request, "dashboard/password_reset.html", {})
+
+
+def password_reset_confirm(request, uidb64, token):
+    """Step 2: User clicks reset link → set new password."""
+    try:
+        uid = urlsafe_base64_decode(uidb64).decode()
+        user = User.objects.get(pk=uid)
+    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+        user = None
+
+    if user is None or not default_token_generator.check_token(user, token):
+        return render(request, "dashboard/password_reset_invalid.html", {})
+
+    if request.method == "POST":
+        password1 = request.POST.get("password1", "")
+        password2 = request.POST.get("password2", "")
+        errors = []
+        if not password1:
+            errors.append("Password is required")
+        elif len(password1) < 8:
+            errors.append("Password must be at least 8 characters")
+        elif password1 != password2:
+            errors.append("Passwords do not match")
+
+        if not errors:
+            user.set_password(password1)
+            user.save()
+            return render(request, "dashboard/password_reset_complete.html", {})
+
+        return render(request, "dashboard/password_reset_confirm_form.html", {
+            "uidb64": uidb64, "token": token, "errors": errors,
+        })
+
+    return render(request, "dashboard/password_reset_confirm_form.html", {
+        "uidb64": uidb64, "token": token, "errors": [],
     })

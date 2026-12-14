@@ -552,6 +552,13 @@ def build_parser():
     p_sync = sub.add_parser("schedule-sync", help="Schedule periodic master sync")
     p_sync.add_argument("--every", type=int, default=3600, help="seconds")
 
+    # --- Setup / diagnostics ---
+    sub.add_parser("db-init", help="Initialize SQLite database (creates tables, runs migrations)")
+    sub.add_parser("check-connection", help="Verify TallyPrime is reachable on port 9000")
+    sub.add_parser("connection-profile", help="Show active connection profile")
+
+    return parser
+
     # --- Future feature modules (now implemented) ---
     p_tpl = sub.add_parser("voucher-templates-list", help="List voucher templates")
     p_tpl_create = sub.add_parser("voucher-template-create", help="Create a voucher template")
@@ -4162,8 +4169,57 @@ def dispatch(args):
             print("  Run `python main.py tenant-list` to see available tenants.")
         return
 
+        # --- Setup / diagnostics ---
+    if cmd == "db-init":
+        from storage.database import initialize_database, SCHEMA_VERSION
+        initialize_database()
+        from storage.database import get_connection
+        with get_connection() as conn:
+            try:
+                row = conn.execute("SELECT version FROM schema_meta ORDER BY version DESC LIMIT 1").fetchone()
+                v = row["version"] if row else "unknown"
+            except Exception:
+                v = "unknown"
+        print(f"Database initialized. Schema version: {v} (latest={SCHEMA_VERSION})")
+        return
+
+    if cmd == "check-connection":
+        from core.connection_manager import test_connection
+        try:
+            result = test_connection()
+            print("=" * 60)
+            print("TallyPrime Connection: OK")
+            print("=" * 60)
+            print(f"  Host    : {result['host']}")
+            print(f"  Port    : {result['port']}")
+            print(f"  Profile : {result['profile']}")
+            print(f"  Response: {result['message'][:100]}")
+            print("\n✓ TallyPrime is reachable. Ready to sync.")
+        except Exception as exc:
+            print("=" * 60)
+            print("TallyPrime Connection: FAILED")
+            print("=" * 60)
+            print(f"\nERROR: {exc}")
+            print("\nTo fix:")
+            print("  1. Open TallyPrime")
+            print("  2. Gateway of Tally > Configure > Data Configuration")
+            print("  3. Verify port 9000 is active")
+            print("  4. Check firewall: sudo ufw allow 9000  (or Windows firewall)")
+            print("  5. Test manually: curl http://127.0.0.1:9000")
+            sys.exit(5)
+        return
+
+    if cmd == "connection-profile":
+        from core.connection_manager import get_active_connection
+        profile = get_active_connection()
+        print("Active connection profile:")
+        for k, v in profile.items():
+            print(f"  {k:15} : {v}")
+        return
+
     print(f"Unknown command: {cmd}")
     sys.exit(2)
+    
 
 
 def main():

@@ -1,5 +1,10 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Login{% endblock %}
+{% block title %}Login
+    <div style="margin-top: 16px; text-align: center;">
+      <a href="/password-reset/" style="display:block;margin-bottom:8px;">Forgot password?</a>
+      <span>Don't have an account? <a href="/register/">Register here</a></span>
+    </div>
+{% endblock %}
 {% block content %}
 <div class="card" style="max-width:400px;margin:60px auto;">
   <h2>Sign in</h2>

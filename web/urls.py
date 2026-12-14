@@ -1,5 +1,6 @@
 """Root URL configuration."""
 
+from web.dashboard import views as dash_views
 from django.contrib import admin
 from django.urls import include, path
 from django.http import JsonResponse
@@ -99,6 +100,13 @@ def health(request):
 
 
 urlpatterns = [
+    path("login/", dash_views.login_view, name="login"),
+    path("register/", dash_views.register_view, name="register"),
+    path("logout/", dash_views.logout_view, name="logout"),
+    path("password-reset/", dash_views.password_reset_request, name="password_reset"),
+    path("password-reset/done/", dash_views.password_reset_request, name="password_reset_done"),
+    path("password-reset-confirm/<str:uidb64>/<str:token>/", dash_views.password_reset_confirm, name="password_reset_confirm"),
+
     path("admin/", admin.site.urls),
     path("health/", health),
     path("api/health/", health),

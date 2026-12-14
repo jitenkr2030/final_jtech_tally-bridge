@@ -314,3 +314,30 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 # Multi-Tally connection support
 # Connection profiles are read from the `app_settings` table
 # (keys prefixed with `tally_profile_`).
+
+
+# ============================================================================
+# Email + Auth settings (for password reset + notifications)
+# ============================================================================
+
+# Email backend: SMTP in production, console in development
+import os as _os
+if _os.environ.get("SMTP_HOST"):
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = _os.environ.get("SMTP_HOST", "smtp.gmail.com")
+    EMAIL_PORT = int(_os.environ.get("SMTP_PORT", "587"))
+    EMAIL_HOST_USER = _os.environ.get("SMTP_USER", "")
+    EMAIL_HOST_PASSWORD = _os.environ.get("SMTP_PASSWORD", "")
+    EMAIL_USE_TLS = _os.environ.get("SMTP_USE_TLS", "true").lower() == "true"
+    DEFAULT_FROM_EMAIL = _os.environ.get("SMTP_FROM", "noreply@jtech-tally-bridge.com")
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+    DEFAULT_FROM_EMAIL = "noreply@jtech-tally-bridge.com"
+
+# Auth redirects
+LOGIN_URL = "/login/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/login/"
+
+# Password reset token timeout (3 days)
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3  # 3 days in seconds
